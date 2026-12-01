@@ -1,315 +1,488 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SANTHOSHKUMAR R | Cloud Operations Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santhoshkumar R Portfolio — Editable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root {
+  --bg: #0b1220; --bg2: #0e1627; --surface: #121c2f; --surface2: #172338; --line: #22304a;
+  --fg: #e7edf7; --muted: #9aa9c2; --accent: #5b9dff; --accent-soft: rgba(91,157,255,0.14);
+  --on-accent: #06101f; --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 16px; line-height: 1.65;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4 { font-family: var(--display); margin: 0; line-height: 1.15; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); }
+.label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.shell { max-width: 1240px; margin: 0 auto; display: grid; gap: 2rem; }
+@media (min-width: 1000px) { .shell { grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; } }
+main { min-width: 0; }
+.side { display: none; }
+@media (min-width: 1000px) {
+  .side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 20px; align-self: start; padding-block: 20px; }
+  .topbar { display: none !important; }
+}
+.who { display: flex; gap: 0.8rem; align-items: center; }
+.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; flex: none; }
+.who b { font-family: var(--display); font-size: 1.02rem; display: block; line-height: 1.2; }
+.who span { font-size: 0.8rem; color: var(--muted); }
+.toc { display: grid; gap: 2px; }
+.toc a { display: flex; align-items: center; gap: 0.7rem; color: var(--muted); text-decoration: none; padding: 0.45rem 0.75rem; border-radius: 10px; font-weight: 500; font-size: 0.94rem; }
+.toc a:hover, .toc a.on { color: var(--fg); background: var(--accent-soft); }
+.tools { display: grid; gap: 0.45rem; }
+.tbtn { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.75rem; cursor: pointer; font-size: 0.86rem; }
+.tbtn.active-edit { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0.45rem; padding-block: 10px; flex-wrap: wrap; }
+.topbar .who { margin-right: auto; }
+.topbar .mark { width: 36px; height: 36px; border-radius: 10px; }
+.tb { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 0.42rem 0.7rem; cursor: pointer; font-size: 0.82rem; }
+.tb.active-edit { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.edit-bar { background: var(--surface2); border: 1px solid var(--accent); border-radius: 14px; padding: 0.65rem 1rem; margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+body:not(.edit-mode) .edit-bar, body:not(.edit-mode) .e-ctrl { display: none !important; }
+.e-btn { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--mono); font-size: 0.74rem; padding: 0.28rem 0.62rem; border-radius: 7px; cursor: pointer; border: 1px solid var(--line); background: var(--surface2); color: var(--fg); }
+.e-btn.add { border-color: var(--ok); color: var(--ok); }
+.e-btn.save { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.e-btn.del { border-color: var(--bad); color: var(--bad); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+section { padding-block: 4rem 0; scroll-margin-top: 4.5rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; margin: 0.4rem 0 0.6rem; }
+.sub { color: var(--muted); max-width: 64ch; margin: 0 0 1.5rem; }
+.hero { padding-block: 2.2rem 0; display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) 280px; } }
+.pos { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 4.3rem); font-weight: 800; margin: 0.7rem 0; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.tag { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 3vw, 1.5rem); }
+.lede { color: var(--muted); max-width: 60ch; margin: 1rem 0 0; }
+.target { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.4rem; }
+.pill { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.86rem; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.pill .x-del { cursor: pointer; color: var(--bad); border: 0; background: transparent; font-weight: 700; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+.btn { font-family: var(--display); font-weight: 700; font-size: 0.95rem; text-decoration: none; padding: 0.72rem 1.35rem; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.photo { width: min(100%, 270px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.fact { padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.fact b { font-family: var(--mono); font-size: 1.6rem; display: block; }
+.fact span { color: var(--muted); font-size: 0.84rem; display: block; }
+.lens { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.chip { cursor: pointer; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.25rem; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.cap { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.3rem; display: flex; flex-direction: column; }
+.cap.dim { opacity: 0.28; }
+.cap h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.cap p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.93rem; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.tags span.skill-tag { font-family: var(--mono); font-size: 0.74rem; padding: 0.14rem 0.55rem; border-radius: 6px; background: var(--surface2); border: 1px solid var(--line); }
+.roles { display: grid; gap: 0.9rem; }
+details.role { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+details.role summary { list-style: none; cursor: pointer; padding: 1.1rem 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: center; }
+.role .meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.live { font-family: var(--mono); font-size: 0.72rem; color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.5rem; }
+.role .body { padding: 0 1.3rem 1.2rem; }
+.role ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; color: var(--muted); }
+.lead, .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.contact { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.rows { display: grid; gap: 0.8rem; }
+form.contact-form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: grid; gap: 1rem; }
+form.contact-form label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+form.contact-form input, form.contact-form textarea { font: inherit; width: 100%; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); }
+.modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(4,8,16,0.75); display: grid; place-items: center; padding: 16px; }
+.modal-box { width: min(540px, 100%); max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: grid; gap: 1rem; }
+.m-field { display: grid; gap: 0.35rem; }
+.m-field input, .m-field textarea, .m-field select { font: inherit; width: 100%; padding: 0.62rem 0.85rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); }
+.toast { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: var(--surface2); border: 1px solid var(--ok); padding: 0.65rem 1.1rem; border-radius: 12px; font-family: var(--mono); }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
-  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 font-mono font-bold text-sm sm:text-base">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950">
-          <i class="fa-solid fa-terminal text-xs"></i>
-        </span>
-        <span>santhoshkumar<span class="text-cyan-500">@</span>cloud-ops</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#about" class="hover:text-cyan-500">Overview</a>
-        <a href="#experience" class="hover:text-cyan-500">Experience</a>
-        <a href="#skills" class="hover:text-cyan-500">Tech Stack</a>
-        <a href="#projects" class="hover:text-cyan-500">Operations</a>
-        <a href="#education" class="hover:text-cyan-500">Education &amp; Awards</a>
-        <a href="#contact" class="hover:text-cyan-500">Contact</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-200 dark:bg-slate-800 hover:border-cyan-500 border border-transparent">
-          Theme
-        </button>
-        <button id="mobileMenuBtn" type="button" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-200 dark:bg-slate-800">
-          Menu
-        </button>
-      </div>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="who"><div class="mark" id="side-mark">SR</div><div><b id="side-name">Santhoshkumar R</b><span id="side-role">Sr. DevOps Engineer</span></div></div>
+    <nav class="toc" id="toc"></nav>
+    <div class="tools">
+      <button class="tbtn" type="button" data-toggle-edit><span>&#9998; Edit Mode</span><span class="mono" data-edit-state>OFF</span></button>
+      <button class="tbtn" type="button" data-save-all><span>&#128190; Save All</span><span class="mono">Local</span></button>
+      <button class="tbtn" type="button" data-reset-all><span>&#8634; Reset Default</span></button>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="#about" class="block py-1.5">Overview</a>
-      <a href="#experience" class="block py-1.5">Experience</a>
-      <a href="#skills" class="block py-1.5">Tech Stack</a>
-      <a href="#projects" class="block py-1.5">Operations</a>
-      <a href="#education" class="block py-1.5">Education &amp; Awards</a>
-      <a href="#contact" class="block py-1.5">Contact</a>
+    <div class="links" id="side-links"></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="who"><div class="mark" id="top-mark">SR</div><div><b id="top-name">Santhoshkumar R</b></div></div>
+      <button class="tb" type="button" data-toggle-edit>&#9998; Edit: <span data-edit-state>OFF</span></button>
+      <button class="tb" type="button" data-save-all>&#128190; Save</button>
     </div>
-  </header>
-
-  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
-    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          CLOUD OPERATIONS ENGINEER • AWAN INFOTECH (APR 2024 – PRESENT)
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          <span id="displayName" class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">SANTHOSHKUMAR R</span>
-          <span class="block text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300 mt-2">
-            AWS Cloud Operations, Linux Systems, Security &amp; ITSM Reliability.
-          </span>
-        </h1>
-        <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Determined, energetic and diligent professional with <strong>6+ years of experience in UNIX/Linux system administration and AWS Cloud services</strong>. Currently working as a <strong>Cloud Operations Engineer at AWAN INFOTECH PVT LTD.</strong> (APR 2024 to Till now) on <strong>Ivanti Neurons for ITSM</strong>, following <strong>Sr. System Administrator</strong> at <strong>CEIPAL SOFTWARE PVT LTD.</strong> (Jun 2020 to APR 2024).
-        </p>
-        <div class="grid grid-cols-3 gap-3 pt-2">
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-cyan-500">6+ Yrs</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AWS &amp; Linux / SysAdmin</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="text-base sm:text-lg font-extrabold font-mono text-emerald-500">Ivanti ITSM</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Awan Infotech</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="text-xl sm:text-2xl font-extrabold font-mono text-indigo-400">2 Awards</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extramile &amp; Maestro</div>
-          </div>
-        </div>
+    <div class="edit-bar">
+      <span class="mono" style="font-size:0.8rem;color:var(--accent);">&#9998; EDIT MODE ACTIVE</span>
+      <button class="e-btn save" type="button" data-save-all>&#128190; Save Changes</button>
+    </div>
+    <header class="hero" id="home">
+      <div>
+        <div class="pos" id="hero-pos"></div>
+        <h1 id="hero-name"></h1>
+        <div class="tag" id="hero-tag"></div>
+        <p class="lede" id="hero-lede"></p>
+        <div class="target" id="hero-roles"></div>
+        <div class="cta"><a class="btn" href="#capabilities">Explore capabilities</a><a class="btn ghost" href="#contact">Contact me</a></div>
+        <button class="e-btn e-ctrl" type="button" id="edit-hero-btn" style="margin-top:0.8rem;">&#9998; Edit Hero</button>
       </div>
-
-      <div class="lg:col-span-6">
-        <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl">
-          <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-            <span class="font-mono text-xs text-slate-400">bash — santhoshkumar@awan-infotech:~</span>
-            <button id="clearTerminalBtn" type="button" class="text-xs font-mono text-slate-400 hover:text-cyan-400">clear</button>
-          </div>
-          <div id="terminalOutput" class="p-4 h-64 overflow-y-auto font-mono text-xs sm:text-sm text-slate-200 space-y-2">
-            <div class="text-emerald-400">SANTHOSHKUMAR R — Cloud &amp; Systems Profile Shell</div>
-            <div class="text-slate-300">Role: Cloud Operations Engineer @ AWAN INFOTECH PVT LTD. (APR 2024 to Till now) | Project: Ivanti Neurons for ITSM</div>
-            <div class="text-slate-300">Previous: Sr. System Administrator @ CEIPAL SOFTWARE PVT LTD. (Jun 2020 to APR 2024)</div>
-          </div>
-          <div class="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex flex-wrap gap-1.5">
-            <button type="button" data-cmd="experience" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-cyan-300">experience</button>
-            <button type="button" data-cmd="aws" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-emerald-300">aws</button>
-            <button type="button" data-cmd="awards" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-amber-300">awards</button>
-            <button type="button" data-cmd="contact" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-purple-300">contact</button>
-          </div>
-        </div>
+      <div class="photo-wrap">
+        <div class="photo"><img id="hero-photo" src="" alt="Santhoshkumar R"></div>
+        <button class="e-btn add e-ctrl" type="button" id="btn-upload-photo">&#128247; Change Photo</button>
+        <input type="file" id="photo-file-input" accept="image/*" hidden>
+      </div>
+      <div style="grid-column:1/-1"><div class="facts" id="hero-facts"></div></div>
+    </header>
+    <section id="capabilities">
+      <div class="sec-head"><div><span class="eyebrow">Capabilities</span><h2>What I bring</h2></div><button class="e-btn add e-ctrl" type="button" id="add-cap-btn">+ Add Capability</button></div>
+      <div class="lens">
+        <button class="chip" type="button" data-lens="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-lens="devops" aria-pressed="false">DevOps</button>
+        <button class="chip" type="button" data-lens="infra" aria-pressed="false">Infrastructure</button>
+        <button class="chip" type="button" data-lens="sre" aria-pressed="false">SRE</button>
+        <button class="chip" type="button" data-lens="lead" aria-pressed="false">Leadership</button>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="caps" id="caps"></div>
+    </section>
+    <section id="experience">
+      <div class="sec-head"><div><span class="eyebrow">Experience</span><h2>Work History</h2></div><button class="e-btn add e-ctrl" type="button" id="add-exp-btn">+ Add Role</button></div>
+      <div class="roles" id="roles-list"></div>
+    </section>
+    <section id="leadership">
+      <div class="sec-head"><div><span class="eyebrow">Leadership</span><h2>Ownership</h2></div></div>
+      <div class="lead" id="lead-list"></div>
+    </section>
+    <section id="education">
+      <div class="sec-head"><div><span class="eyebrow">Education</span><h2>Background</h2></div></div>
+      <div class="edu" id="edu-list"></div>
+    </section>
+    <section id="contact">
+      <div class="sec-head"><div><span class="eyebrow">Contact</span><h2>Let's talk</h2></div><button class="e-btn e-ctrl" type="button" id="edit-contact-btn">&#9998; Edit Contact</button></div>
+      <p class="sub" id="contact-sub"></p>
+      <div class="contact">
+        <div class="rows" id="contact-rows"></div>
+        <form class="contact-form" id="form">
+          <div><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="Your name"></div>
+          <div><label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Tell me about the role"></textarea></div>
+          <button class="btn" type="submit">Open in email app</button>
+        </form>
       </div>
     </section>
-
-    <section id="experience" class="space-y-6">
-      <h2 class="text-2xl sm:text-3xl font-bold">Professional Experience</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <button type="button" data-stage="awan" class="career-tab text-left p-5 rounded-2xl border-2 border-cyan-500 bg-white dark:bg-slate-900">
-          <div class="text-xs font-mono text-cyan-500 font-semibold">APR 2024 to Till now • AWAN INFOTECH PVT LTD.</div>
-          <h3 class="text-lg font-bold mt-1">Cloud Operations Engineer</h3>
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Project: Ivanti Neurons for ITSM</p>
-        </button>
-        <button type="button" data-stage="ceipal" class="career-tab text-left p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <div class="text-xs font-mono text-emerald-500 font-semibold">Jun 2020 to APR 2024 • CEIPAL SOFTWARE PVT LTD.</div>
-          <h3 class="text-lg font-bold mt-1">Sr. System Administrator</h3>
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">AWS, Linux, Sonicwall Firewall, Backups &amp; Audits</p>
-        </button>
-      </div>
-      <div id="careerDetailPanel" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"></div>
-    </section>
-
-    <section id="skills" class="space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <h2 class="text-2xl sm:text-3xl font-bold">Technical Profile</h2>
-        <div class="flex flex-wrap gap-2" id="skillFilters">
-          <button type="button" data-filter="all" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950">All</button>
-          <button type="button" data-filter="aws" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">AWS</button>
-          <button type="button" data-filter="devops" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">DevOps &amp; Monitoring</button>
-          <button type="button" data-filter="syssec" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">OS, Security &amp; Virt</button>
-        </div>
-      </div>
-      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <section id="projects" class="space-y-6">
-      <h2 class="text-2xl sm:text-3xl font-bold">Job Profile &amp; Responsibilities</h2>
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-    </section>
-
-    <section id="education" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h2 class="text-xl font-bold">Education</h2>
-        <div class="space-y-3 text-sm">
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-            <div class="font-semibold">B.E. Electronics and Communication Engineering (2017)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Bharathidasan Engineering College, Anna University Chennai • 63%</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-            <div class="font-semibold">Higher Secondary (2012)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Government Boys Higher Secondary School • 83.3%</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-            <div class="font-semibold">SSLC (2010)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Government Boys Higher Secondary School • 91.8%</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h2 class="text-xl font-bold">Achievements &amp; Personal Profile</h2>
-        <ul class="space-y-2.5 text-sm">
-          <li>• <strong>Extramile Award</strong> at Ceipal Software Pvt Ltd.</li>
-          <li>• <strong>Maestro Award</strong> at Ceipal Software Pvt Ltd.</li>
-          <li>• Organised Symposium during B.E. graduation</li>
-          <li>• Lead the NSS camp during Higher Secondary</li>
-        </ul>
-        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 text-sm space-y-1">
-          <div><strong>Date of Birth:</strong> 09-05-1995</div>
-          <div><strong>Languages Known:</strong> English (Read, Speak, Write), Tamil (Read, Speak, Write)</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-      <h2 class="text-2xl font-bold">Contact &amp; Profiles</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-          <div class="text-xs font-mono text-slate-500">MOBILE</div>
-          <a href="tel:+917339257674" class="font-semibold hover:text-cyan-500">+91 7339257674</a>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-          <div class="text-xs font-mono text-slate-500">EMAIL</div>
-          <div class="font-semibold break-all">rsanthoshkumar9595@gmail.com</div>
-        </div>
-        <a href="https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:border-cyan-500 border border-transparent">
-          <div class="text-xs font-mono text-slate-500">LINKEDIN</div>
-          <div class="font-semibold text-cyan-500">santhoshkumar-r-9a3b212a2</div>
-        </a>
-        <a href="https://github.com/r-santhoshkumar1395" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:border-emerald-500 border border-transparent">
-          <div class="text-xs font-mono text-slate-500">GITHUB</div>
-          <div class="font-semibold text-emerald-500">r-santhoshkumar1395</div>
-        </a>
-      </div>
-    </section>
+    <footer><span id="footer-copy">&copy; 2026 Santhoshkumar R</span><a href="#home">Back to top</a></footer>
   </main>
+</div>
 
-  <script>
-    const careerData = {
-      awan: {
-        role: "Cloud Operations Engineer — AWAN INFOTECH PVT LTD. (APR 2024 to Till now)",
-        project: "Project: Ivanti Neurons for ITSM",
-        points: [
-          "Supporting cloud operations and infrastructure reliability for Ivanti Neurons for ITSM.",
-          "Managing AWS resources, Linux/Windows server health, monitoring, backups, and incident resolution."
-        ]
-      },
-      ceipal: {
-        role: "Sr. System Administrator — CEIPAL SOFTWARE PVT LTD. (Jun 2020 to APR 2024)",
-        project: "AWS, Linux/Windows Administration, Sonicwall Firewall & Audits",
-        points: [
-          "Managed AWS S3, IAM, EC2, Route53, VPC (NACLs, Security Groups, public/private networks), SNS, ELB, CloudWatch, Auto Scaling, RDS, AMIs, and snapshots.",
-          "Handled Sonicwall firewall URL/resource blocklisting and whitelisting, VirtualBox virtual servers, routine backups, cron jobs, system/network logging, vendor procurement, and monthly internal system/network/security audits."
-        ]
-      }
-    };
+<div class="modal-bg" id="edit-modal" hidden>
+  <div class="modal-box">
+    <h3 id="modal-title">Edit</h3>
+    <div id="modal-body" style="display:grid;gap:0.75rem;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+      <button class="e-btn" type="button" id="modal-cancel">Cancel</button>
+      <button class="e-btn save" type="button" id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden>Saved</div>
 
-    const skills = [
-      { name: "AWS Cloud", cat: "aws", items: "S3, IAM, EC2, Route53, VPC, SNS, ELB, CloudWatch, Auto Scaling, RDS" },
-      { name: "DevOps & Monitoring", cat: "devops", items: "Git, GitHub, Jenkins, Docker Basics, Grafana, Prometheus" },
-      { name: "Operating Systems", cat: "syssec", items: "Linux (Ubuntu, Amazon Linux), Windows" },
-      { name: "Security & Virtualization", cat: "syssec", items: "Sonicwall Firewall, VirtualBox, Monthly Security Audits" }
-    ];
+<script id="portfolio-seed" type="application/json">
+{
+  "hero": {
+    "initials": "SR",
+    "position": "SR. DEVOPS ENGINEER \u00b7 CBTS TECHNOLOGIES SOLUTIONS INDIA LLP",
+    "firstName": "Santhoshkumar",
+    "lastName": "R",
+    "sideRole": "Sr. DevOps Engineer",
+    "tagline": "I keep cloud infrastructure reliable, secure and recoverable.",
+    "description": "More than nine years in Linux administration, AWS cloud operations and DevOps. I design secure networks, run production systems, set up monitoring, and train the engineers who work with them.",
+    "targetRoles": ["DevOps Lead", "Infrastructure Manager", "SRE SME"],
+    "photo": "",
+    "facts": [
+      { "val": "9+", "label": "years in infrastructure" },
+      { "val": "3", "label": "companies" },
+      { "val": "10", "label": "AWS services" },
+      { "val": "2", "label": "company awards" }
+    ]
+  },
+  "capabilities": [
+    { "lenses": ["infra", "devops"], "title": "Cloud infrastructure on AWS", "desc": "Run production workloads across compute, storage, databases and load balancing.", "skills": ["EC2", "S3", "RDS", "ELB", "Auto Scaling"] },
+    { "lenses": ["infra"], "title": "Secure network design", "desc": "VPCs with public and private subnets, security groups, network ACLs and firewall rules.", "skills": ["VPC", "NACL", "Route 53", "SonicWall"] },
+    { "lenses": ["devops"], "title": "CI/CD and containers", "desc": "Automated pipelines and consistent container environments.", "skills": ["Git", "GitHub", "Jenkins", "Docker"] },
+    { "lenses": ["sre", "devops"], "title": "Monitoring and observability", "desc": "Dashboards and alerts for system health and downtime.", "skills": ["Prometheus", "Grafana", "CloudWatch", "SNS"] }
+  ],
+  "experience": [
+    { "title": "Sr. DevOps Engineer", "current": true, "company": "CBTS Technologies Solutions India LLP", "period": "Feb 2026 to present", "bullets": ["Senior DevOps role covering cloud infrastructure, CI/CD and monitoring."] },
+    { "title": "Cloud Operations Engineer", "current": false, "company": "Awan Infotech Pvt Ltd", "period": "Apr 2024 to Feb 2026", "bullets": ["Operated cloud environment behind Ivanti Neurons for ITSM.", "Managed AWS EC2, ELB, S3, RDS, SNS and CloudWatch."] },
+    { "title": "Sr. System Administrator", "current": false, "company": "Ceipal Software Pvt Ltd", "period": "Jun 2020 to Apr 2024", "bullets": ["Designed secure VPCs, NACLs, security groups and subnets.", "Managed IAM, S3 policies, snapshots, AMIs, cron jobs and SonicWall rules.", "Conducted monthly audits, vendor procurement and team training."] }
+  ],
+  "leadership": [
+    { "title": "Training and standards", "desc": "Standardized job tasks and trained junior team members." },
+    { "title": "Vendor management", "desc": "Managed hardware procurement, servers, network devices and vendors." },
+    { "title": "Audit discipline", "desc": "Ran monthly system, network and security audits and downtime reports." },
+    { "title": "Recognition", "desc": "Maestro Award and Extramile Award at Ceipal Software." }
+  ],
+  "education": [
+    { "year": "2017", "title": "B.E. Electronics and Communication Engineering", "desc": "Bharathidasan Engineering College, Anna University, Chennai." },
+    { "year": "2012", "title": "Higher Secondary", "desc": "Government Boys Higher Secondary School." },
+    { "year": "2010", "title": "SSLC", "desc": "Government Boys Higher Secondary School." }
+  ],
+  "contact": {
+    "subtitle": "Open to DevOps Lead, Infrastructure Manager and SRE opportunities.",
+    "email": "rsanthoshkumar9595@gmail.com",
+    "linkedinText": "santhoshkumar-r-9a3b212a2",
+    "linkedinUrl": "https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/",
+    "githubText": "github.com/r-santhoshkumar1395",
+    "githubUrl": "https://github.com/r-santhoshkumar1395"
+  }
+}
+</script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = "sr-portfolio-v3";
+  var seed = JSON.parse($("#portfolio-seed").textContent);
+  var state = null, editMode = false, lens = "all", onSaveCb = null;
 
-    const responsibilities = [
-      { title: "AWS Cloud & VPC Networking", desc: "Architecting secure VPCs with NACLs, Security Groups, public/private subnets, IAM policies/RBAC, S3 bucket policies, AMIs, and snapshots." },
-      { title: "System & Network Administration", desc: "Managing Linux/Windows servers, user accounts, disk space, process monitoring, cron jobs, routine backups, and system/network logging." },
-      { title: "Firewall, Virtualization & Audits", desc: "Configuring Sonicwall firewall blocklist/whitelist rules, VirtualBox servers, hardware procurement & vendor management, and monthly internal audits." },
-      { title: "Disaster Recovery & Monitoring", desc: "Coordinating network security, disaster recovery operations, performance/downtime reporting, and training junior team members." }
-    ];
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.hero) return d; } catch (e) {}
+    return JSON.parse(JSON.stringify(seed));
+  }
+  function save(msg) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var t = $("#toast"); t.textContent = msg || "Saved"; t.hidden = false;
+    clearTimeout(t._t); t._t = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+  state = load();
 
-    function renderCareer(key) {
-      const d = careerData[key];
-      document.getElementById("careerDetailPanel").innerHTML = `
-        <div class="text-sm font-mono text-cyan-500 font-semibold">${d.role}</div>
-        <div class="font-bold mt-1">${d.project}</div>
-        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-          ${d.points.map(p => `<li>• ${p}</li>`).join("")}
-        </ul>
-      `;
-    }
-
-    function renderSkills(filter) {
-      const list = filter === "all" ? skills : skills.filter(s => s.cat === filter);
-      document.getElementById("skillsGrid").innerHTML = list.map(s => `
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-base">${s.name}</div>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${s.items}</p>
-        </div>
-      `).join("");
-    }
-
-    function renderResponsibilities() {
-      document.getElementById("projectsGrid").innerHTML = responsibilities.map(r => `
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-base">${r.title}</div>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${r.desc}</p>
-        </div>
-      `).join("");
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      renderCareer("awan");
-      renderSkills("all");
-      renderResponsibilities();
-
-      document.querySelectorAll(".career-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".career-tab").forEach(b => b.classList.remove("border-2", "border-cyan-500"));
-          btn.classList.add("border-2", "border-cyan-500");
-          renderCareer(btn.dataset.stage);
-        });
-      });
-
-      document.querySelectorAll(".skill-filter").forEach(btn => {
-        btn.addEventListener("click", () => renderSkills(btn.dataset.filter));
-      });
-
-      const term = document.getElementById("terminalOutput");
-      const cmdMap = {
-        experience: "Awan Infotech (APR 2024–Till now, Ivanti Neurons for ITSM) | Ceipal Software (Jun 2020–APR 2024, Sr. System Administrator)",
-        aws: "AWS: S3, IAM, EC2, Route53, VPC, SNS, ELB, CloudWatch, Auto Scaling, RDS | DevOps: Git, GitHub, Jenkins, Docker Basics, Grafana, Prometheus",
-        awards: "Extramile Award & Maestro Award at Ceipal Software Pvt Ltd.",
-        contact: "Mobile: +91 7339257674 | Email: rsanthoshkumar9595@gmail.com"
-      };
-      document.querySelectorAll(".cmd-chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          const line = document.createElement("div");
-          line.className = "text-cyan-300";
-          line.textContent = `$ ${chip.dataset.cmd} -> ${cmdMap[chip.dataset.cmd]}`;
-          term.appendChild(line);
-          term.scrollTop = term.scrollHeight;
-        });
-      });
-      document.getElementById("clearTerminalBtn").addEventListener("click", () => { term.innerHTML = ""; });
-
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        document.documentElement.classList.toggle("dark");
-      });
-      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-        document.getElementById("mobileMenu").classList.toggle("hidden");
-      });
+  function setEdit(v) {
+    editMode = !!v;
+    document.body.classList.toggle("edit-mode", editMode);
+    $$("[data-edit-state]").forEach(function (el) { el.textContent = editMode ? "ON" : "OFF"; });
+    $$("[data-toggle-edit]").forEach(function (el) { el.classList.toggle("active-edit", editMode); });
+    render();
+  }
+  $$("[data-toggle-edit]").forEach(function (b) { b.addEventListener("click", function () { setEdit(!editMode); }); });
+  $$("[data-save-all]").forEach(function (b) { b.addEventListener("click", function () { save("Saved locally"); }); });
+  $$("[data-reset-all]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      localStorage.removeItem(KEY);
+      state = JSON.parse(JSON.stringify(seed));
+      render(); save("Reset to default");
     });
-  </script>
+  });
+
+  function modal(title, fields, cb) {
+    $("#modal-title").textContent = title;
+    var body = $("#modal-body"); body.innerHTML = "";
+    fields.forEach(function (f) {
+      var wrap = document.createElement("div"); wrap.className = "m-field";
+      var lab = document.createElement("label"); lab.textContent = f.label; wrap.appendChild(lab);
+      var inp = f.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+      inp.value = f.value || ""; inp.setAttribute("data-k", f.key);
+      wrap.appendChild(inp); body.appendChild(wrap);
+    });
+    onSaveCb = function () {
+      var out = {};
+      fields.forEach(function (f) { out[f.key] = body.querySelector('[data-k="' + f.key + '"]').value; });
+      cb(out); $("#edit-modal").hidden = true; save("Updated"); render();
+    };
+    $("#edit-modal").hidden = false;
+  }
+  $("#modal-cancel").addEventListener("click", function () { $("#edit-modal").hidden = true; });
+  $("#modal-save").addEventListener("click", function () { if (onSaveCb) onSaveCb(); });
+
+  function render() {
+    var h = state.hero, full = (h.firstName + " " + h.lastName).trim();
+    $("#side-mark").textContent = h.initials; $("#top-mark").textContent = h.initials;
+    $("#side-name").textContent = full; $("#top-name").textContent = full;
+    $("#side-role").textContent = h.sideRole; $("#footer-copy").textContent = "© 2026 " + full;
+    $("#hero-pos").textContent = h.position;
+    $("#hero-name").innerHTML = "";
+    $("#hero-name").appendChild(document.createTextNode(h.firstName + " "));
+    var em = document.createElement("em"); em.textContent = h.lastName; $("#hero-name").appendChild(em);
+    $("#hero-tag").textContent = h.tagline; $("#hero-lede").textContent = h.description;
+    if (h.photo) $("#hero-photo").src = h.photo;
+
+    var rb = $("#hero-roles"); rb.innerHTML = '<span class="label">Target roles</span>';
+    (h.targetRoles || []).forEach(function (r, i) {
+      var p = document.createElement("span"); p.className = "pill"; p.textContent = r;
+      if (editMode) {
+        var x = document.createElement("button"); x.className = "x-del"; x.textContent = "×";
+        x.onclick = function () { state.hero.targetRoles.splice(i, 1); save(); render(); };
+        p.appendChild(x);
+      }
+      rb.appendChild(p);
+    });
+
+    var fb = $("#hero-facts"); fb.innerHTML = "";
+    (h.facts || []).forEach(function (f) {
+      var d = document.createElement("div"); d.className = "fact";
+      d.innerHTML = "<b></b><span></span>";
+      d.querySelector("b").textContent = f.val; d.querySelector("span").textContent = f.label;
+      fb.appendChild(d);
+    });
+
+    var cb = $("#caps"); cb.innerHTML = ""; var m = 0;
+    (state.capabilities || []).forEach(function (c, i) {
+      var hit = lens === "all" || (c.lenses || []).indexOf(lens) > -1;
+      if (hit) m++;
+      var art = document.createElement("article"); art.className = "cap" + (!hit ? " dim" : "");
+      art.innerHTML = "<h3></h3><p></p><div class='tags'></div>";
+      art.querySelector("h3").textContent = c.title; art.querySelector("p").textContent = c.desc;
+      var tg = art.querySelector(".tags");
+      (c.skills || []).forEach(function (s) { var sp = document.createElement("span"); sp.className = "skill-tag"; sp.textContent = s; tg.appendChild(sp); });
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Remove";
+        db.onclick = function () { state.capabilities.splice(i, 1); save(); render(); };
+        act.appendChild(db); art.appendChild(act);
+      }
+      cb.appendChild(art);
+    });
+    $("#count").textContent = m + " of " + state.capabilities.length + " capabilities";
+
+    var rl = $("#roles-list"); rl.innerHTML = "";
+    (state.experience || []).forEach(function (r) {
+      var det = document.createElement("details"); det.className = "role"; det.open = true;
+      var sum = document.createElement("summary");
+      var h3 = document.createElement("h3"); h3.textContent = r.title;
+      if (r.current) { var lv = document.createElement("span"); lv.className = "live"; lv.textContent = "current"; h3.appendChild(lv); }
+      var meta = document.createElement("div"); meta.className = "meta";
+      meta.innerHTML = "<span></span><span></span>";
+      meta.children[0].textContent = r.company; meta.children[1].textContent = r.period;
+      sum.appendChild(h3); sum.appendChild(meta);
+      var body = document.createElement("div"); body.className = "body";
+      var ul = document.createElement("ul");
+      (r.bullets || []).forEach(function (b) { var li = document.createElement("li"); li.textContent = b; ul.appendChild(li); });
+      body.appendChild(ul); det.appendChild(sum); det.appendChild(body); rl.appendChild(det);
+    });
+
+    var ll = $("#lead-list"); ll.innerHTML = "";
+    (state.leadership || []).forEach(function (x) {
+      var a = document.createElement("article"); a.className = "cap";
+      a.innerHTML = "<h3></h3><p></p>";
+      a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc; ll.appendChild(a);
+    });
+
+    var el = $("#edu-list"); el.innerHTML = "";
+    (state.education || []).forEach(function (x) {
+      var a = document.createElement("article"); a.className = "cap";
+      a.innerHTML = "<div class='label'></div><h3></h3><p></p>";
+      a.querySelector(".label").textContent = x.year; a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc; el.appendChild(a);
+    });
+
+    var c = state.contact; $("#contact-sub").textContent = c.subtitle;
+    var rows = $("#contact-rows"); rows.innerHTML = "";
+    var emCard = document.createElement("div"); emCard.className = "cap";
+    emCard.innerHTML = "<div class='label'>Email</div><code></code>";
+    emCard.querySelector("code").textContent = c.email; rows.appendChild(emCard);
+
+    var sl = $("#side-links"); sl.innerHTML = "";
+    [["LinkedIn", c.linkedinUrl], ["GitHub", c.githubUrl]].forEach(function (pair) {
+      if (!pair[1]) return;
+      var a = document.createElement("a"); a.href = pair[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = pair[0]; sl.appendChild(a);
+    });
+  }
+
+  $("#edit-hero-btn").addEventListener("click", function () {
+    var h = state.hero;
+    modal("Edit Hero", [
+      { key: "firstName", label: "First Name", value: h.firstName },
+      { key: "lastName", label: "Last Name", value: h.lastName },
+      { key: "tagline", label: "Tagline", value: h.tagline },
+      { key: "description", label: "Description", type: "textarea", value: h.description }
+    ], function (d) { Object.assign(state.hero, d); });
+  });
+
+  $("#add-cap-btn").addEventListener("click", function () {
+    modal("Add Capability", [
+      { key: "title", label: "Title" },
+      { key: "desc", label: "Description", type: "textarea" },
+      { key: "skills", label: "Skills (comma separated)" }
+    ], function (d) {
+      if (!d.title.trim()) return;
+      state.capabilities.push({ title: d.title.trim(), desc: d.desc.trim(), skills: d.skills.split(",").map(function (s) { return s.trim(); }).filter(Boolean), lenses: ["devops", "infra", "sre"] });
+    });
+  });
+
+  $("#add-exp-btn").addEventListener("click", function () {
+    modal("Add Role", [
+      { key: "title", label: "Role Title" },
+      { key: "company", label: "Company" },
+      { key: "period", label: "Period" },
+      { key: "bullets", label: "Points (one per line)", type: "textarea" }
+    ], function (d) {
+      if (!d.title.trim()) return;
+      state.experience.unshift({ title: d.title.trim(), company: d.company.trim(), period: d.period.trim(), current: false, bullets: d.bullets.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) });
+    });
+  });
+
+  $("#edit-contact-btn").addEventListener("click", function () {
+    var c = state.contact;
+    modal("Edit Contact", [
+      { key: "subtitle", label: "Subtitle", value: c.subtitle },
+      { key: "email", label: "Email", value: c.email },
+      { key: "githubUrl", label: "GitHub URL", value: c.githubUrl }
+    ], function (d) { Object.assign(state.contact, d); });
+  });
+
+  $("#btn-upload-photo").addEventListener("click", function () { $("#photo-file-input").click(); });
+  $("#photo-file-input").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) { state.hero.photo = ev.target.result; save("Photo updated"); render(); };
+    r.readAsDataURL(f);
+  });
+
+  $$("[data-lens]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("[data-lens]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      lens = b.getAttribute("data-lens"); render();
+    });
+  });
+
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("#f-name").value.trim(), m = $("#f-msg").value.trim();
+    window.location.href = "mailto:" + state.contact.email + "?subject=" + encodeURIComponent("Portfolio enquiry") + "&body=" + encodeURIComponent((m || "Hello") + (n ? "\n\n" + n : ""));
+  });
+
+  var toc = $("#toc");
+  [["home", "Home"], ["capabilities", "Capabilities"], ["experience", "Experience"], ["leadership", "Leadership"], ["education", "Education"], ["contact", "Contact"]].forEach(function (s) {
+    var a = document.createElement("a"); a.href = "#" + s[0]; a.textContent = s[1]; toc.appendChild(a);
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
