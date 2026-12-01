@@ -1,757 +1,313 @@
-<!-- ... existing code ... -->
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANTHOSHKUMAR R | Cloud Operations Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-mono font-bold text-sm sm:text-base">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950">
+          <i class="fa-solid fa-terminal text-xs"></i>
+        </span>
+        <span>santhoshkumar<span class="text-cyan-500">@</span>cloud-ops</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-cyan-500">Overview</a>
+        <a href="#experience" class="hover:text-cyan-500">Experience</a>
+        <a href="#skills" class="hover:text-cyan-500">Tech Stack</a>
+        <a href="#projects" class="hover:text-cyan-500">Operations</a>
+        <a href="#education" class="hover:text-cyan-500">Education &amp; Awards</a>
+        <a href="#contact" class="hover:text-cyan-500">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-200 dark:bg-slate-800 hover:border-cyan-500 border border-transparent">
+          Theme
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-200 dark:bg-slate-800">
+          Menu
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5">Overview</a>
+      <a href="#experience" class="block py-1.5">Experience</a>
+      <a href="#skills" class="block py-1.5">Tech Stack</a>
+      <a href="#projects" class="block py-1.5">Operations</a>
+      <a href="#education" class="block py-1.5">Education &amp; Awards</a>
+      <a href="#contact" class="block py-1.5">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          CLOUD OPERATIONS ENGINEER • AWAN INFOTECH (APR 2024 – PRESENT)
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          <span id="displayName" class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">SANTHOSHKUMAR R</span>
+          <span class="block text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300 mt-2">
+            AWS Cloud Operations, Linux Systems, Security &amp; ITSM Reliability.
+          </span>
+        </h1>
+        <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Determined, energetic and diligent professional with <strong>6+ years of experience in UNIX/Linux system administration and AWS Cloud services</strong>. Currently working as a <strong>Cloud Operations Engineer at AWAN INFOTECH PVT LTD.</strong> (APR 2024 to Till now) on <strong>Ivanti Neurons for ITSM</strong>, following <strong>Sr. System Administrator</strong> at <strong>CEIPAL SOFTWARE PVT LTD.</strong> (Jun 2020 to APR 2024).
+        </p>
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xl sm:text-2xl font-extrabold font-mono text-cyan-500">6+ Yrs</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AWS &amp; Linux / SysAdmin</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-base sm:text-lg font-extrabold font-mono text-emerald-500">Ivanti ITSM</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Awan Infotech</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="text-xl sm:text-2xl font-extrabold font-mono text-indigo-400">2 Awards</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extramile &amp; Maestro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl">
+          <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-400">bash — santhoshkumar@awan-infotech:~</span>
+            <button id="clearTerminalBtn" type="button" class="text-xs font-mono text-slate-400 hover:text-cyan-400">clear</button>
+          </div>
+          <div id="terminalOutput" class="p-4 h-64 overflow-y-auto font-mono text-xs sm:text-sm text-slate-200 space-y-2">
+            <div class="text-emerald-400">SANTHOSHKUMAR R — Cloud &amp; Systems Profile Shell</div>
+            <div class="text-slate-300">Role: Cloud Operations Engineer @ AWAN INFOTECH PVT LTD. (APR 2024 to Till now) | Project: Ivanti Neurons for ITSM</div>
+            <div class="text-slate-300">Previous: Sr. System Administrator @ CEIPAL SOFTWARE PVT LTD. (Jun 2020 to APR 2024)</div>
+          </div>
+          <div class="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex flex-wrap gap-1.5">
+            <button type="button" data-cmd="experience" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-cyan-300">experience</button>
+            <button type="button" data-cmd="aws" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-emerald-300">aws</button>
+            <button type="button" data-cmd="awards" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-amber-300">awards</button>
+            <button type="button" data-cmd="contact" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-purple-300">contact</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Professional Experience</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button type="button" data-stage="awan" class="career-tab text-left p-5 rounded-2xl border-2 border-cyan-500 bg-white dark:bg-slate-900">
+          <div class="text-xs font-mono text-cyan-500 font-semibold">APR 2024 to Till now • AWAN INFOTECH PVT LTD.</div>
+          <h3 class="text-lg font-bold mt-1">Cloud Operations Engineer</h3>
+          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Project: Ivanti Neurons for ITSM</p>
+        </button>
+        <button type="button" data-stage="ceipal" class="career-tab text-left p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="text-xs font-mono text-emerald-500 font-semibold">Jun 2020 to APR 2024 • CEIPAL SOFTWARE PVT LTD.</div>
+          <h3 class="text-lg font-bold mt-1">Sr. System Administrator</h3>
+          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">AWS, Linux, Sonicwall Firewall, Backups &amp; Audits</p>
+        </button>
+      </div>
+      <div id="careerDetailPanel" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"></div>
+    </section>
+
+    <section id="skills" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl font-bold">Technical Profile</h2>
+        <div class="flex flex-wrap gap-2" id="skillFilters">
+          <button type="button" data-filter="all" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950">All</button>
+          <button type="button" data-filter="aws" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">AWS</button>
+          <button type="button" data-filter="devops" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">DevOps &amp; Monitoring</button>
+          <button type="button" data-filter="syssec" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">OS, Security &amp; Virt</button>
+        </div>
+      </div>
+      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section id="projects" class="space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Job Profile &amp; Responsibilities</h2>
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <section id="education" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold">Education</h2>
+        <div class="space-y-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="font-semibold">B.E. Electronics and Communication Engineering (2017)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Bharathidasan Engineering College, Anna University Chennai • 63%</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="font-semibold">Higher Secondary (2012)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Government Boys Higher Secondary School • 83.3%</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="font-semibold">SSLC (2010)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Government Boys Higher Secondary School • 91.8%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold">Achievements &amp; Personal Profile</h2>
+        <ul class="space-y-2.5 text-sm">
+          <li>• <strong>Extramile Award</strong> at Ceipal Software Pvt Ltd.</li>
+          <li>• <strong>Maestro Award</strong> at Ceipal Software Pvt Ltd.</li>
+          <li>• Organised Symposium during B.E. graduation</li>
+          <li>• Lead the NSS camp during Higher Secondary</li>
+        </ul>
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 text-sm space-y-1">
+          <div><strong>Date of Birth:</strong> 09-05-1995</div>
+          <div><strong>Languages Known:</strong> English (Read, Speak, Write), Tamil (Read, Speak, Write)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+      <h2 class="text-2xl font-bold">Contact &amp; Profiles</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+          <div class="text-xs font-mono text-slate-500">MOBILE</div>
+          <a href="tel:+917339257674" class="font-semibold hover:text-cyan-500">+91 7339257674</a>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+          <div class="text-xs font-mono text-slate-500">EMAIL</div>
+          <div class="font-semibold break-all">rsanthoshkumar9595@gmail.com</div>
+        </div>
+        <a href="https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:border-cyan-500 border border-transparent">
+          <div class="text-xs font-mono text-slate-500">LINKEDIN</div>
+          <div class="font-semibold text-cyan-500">santhoshkumar-r-9a3b212a2</div>
+        </a>
+        <a href="https://github.com/r-santhoshkumar1395" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:border-emerald-500 border border-transparent">
+          <div class="text-xs font-mono text-slate-500">GITHUB</div>
+          <div class="font-semibold text-emerald-500">r-santhoshkumar1395</div>
+        </a>
+      </div>
+    </section>
+  </main>
 
   <script>
-<!-- ... existing code ... -->
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950 shadow-sm">
-            <i class="fa-solid fa-terminal text-xs"></i>
-          </span>
-          <span class="text-slate-900 dark:text-white">santhoshkumar<span class="text-cyan-500">@</span>cloud-ops</span>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#about" class="hover:text-cyan-500 transition-colors">Overview</a>
-          <a href="#experience" class="hover:text-cyan-500 transition-colors">Experience</a>
-          <a href="#skills" class="hover:text-cyan-500 transition-colors">Tech Stack</a>
-          <a href="#projects" class="hover:text-cyan-500 transition-colors">Operations</a>
-          <a href="#education" class="hover:text-cyan-500 transition-colors">Education &amp; Awards</a>
-          <a href="#contact" class="hover:text-cyan-500 transition-colors">Contact</a>
-        </nav>
-
-        <!-- Action Buttons: Personalize Modal, Theme Toggle & Mobile Menu -->
-<!-- ... existing code ... -->
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
-        <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Overview</a>
-        <a href="#experience" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
-        <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Tech Stack</a>
-        <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Operations &amp; Responsibilities</a>
-        <a href="#education" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Education &amp; Achievements</a>
-        <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Contact &amp; GitHub Pages</a>
-      </div>
-    </header>
-
-    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-24">
-
-      <!-- HERO SECTION + INTERACTIVE CLI TERMINAL -->
-      <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Left Column: Profile Headline & Metrics -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            CLOUD OPERATIONS ENGINEER • AWAN INFOTECH (APR 2024 – PRESENT)
-          </div>
-
-          <div class="space-y-3">
-            <p class="text-sm font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400" id="displayRoleTag">
-              Cloud Operations Engineer • AWS &amp; Linux Administration
-            </p>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              <span id="displayName" class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">SANTHOSHKUMAR R</span>
-              <span class="block text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300 mt-2">
-                AWS Cloud Operations, Linux Systems, Security &amp; ITSM Reliability.
-              </span>
-            </h1>
-          </div>
-
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Determined, energetic and diligent professional with <strong>6+ years of experience in UNIX/Linux system administration and AWS Cloud services</strong> (alongside a broader Cloud, DevOps &amp; NOC operational background). Currently working as a <strong>Cloud Operations Engineer at AWAN INFOTECH PVT LTD.</strong> (Apr 2024 – Till now) on <strong>Ivanti Neurons for ITSM</strong>, following <strong>Sr. System Administrator</strong> tenure at <strong>CEIPAL SOFTWARE PVT LTD.</strong> (Jun 2020 – Apr 2024).
-          </p>
-
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#experience" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
-              <i class="fa-solid fa-briefcase"></i>
-              View Experience
-            </a>
-            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">
-              <i class="fa-solid fa-phone text-cyan-500"></i>
-              Contact &amp; Deploy
-            </a>
-          </div>
-
-          <!-- Key Operational Metrics -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
-              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-cyan-500">6+ Yrs</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AWS &amp; Linux / SysAdmin</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
-              <div class="text-lg sm:text-xl font-extrabold font-mono text-emerald-500">Ivanti ITSM</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Awan Infotech (Apr 2024–Now)</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
-              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-400">2 Awards</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extramile &amp; Maestro (Ceipal)</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Interactive DevOps CLI Terminal -->
-        <div class="lg:col-span-6">
-          <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-            <!-- Terminal Window Header -->
-            <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span class="ml-2 font-mono text-xs text-slate-400">bash — santhoshkumar@awan-infotech:~</span>
-              </div>
-              <button id="clearTerminalBtn" class="text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
-                clear
-              </button>
-            </div>
-
-            <!-- Terminal Output Area -->
-            <div id="terminalOutput" class="p-4 sm:p-5 h-72 sm:h-80 overflow-y-auto font-mono text-xs sm:text-sm text-slate-200 space-y-2.5 leading-relaxed">
-              <div class="text-emerald-400">SANTHOSHKUMAR R — Cloud &amp; Systems Profile Shell</div>
-              <div class="text-slate-400">Click any quick command below or type <span class="text-cyan-400">help</span> and press Enter.</div>
-              <div class="pt-1">
-                <span class="text-cyan-400">$</span> <span class="text-white">whoami --verbose</span>
-                <div class="mt-1 pl-3 border-l-2 border-cyan-500/40 text-slate-300">
-                  Name: <span class="text-emerald-400 font-semibold">SANTHOSHKUMAR R</span> | Mobile: <span class="text-amber-300">+91 7339257674</span><br/>
-                  Current: <span class="text-cyan-300">Cloud Operations Engineer @ AWAN INFOTECH PVT LTD.</span> (Apr 2024 – Till now)<br/>
-                  Project: <span class="text-white">Ivanti Neurons for ITSM</span> | Prev: <span class="text-slate-200">Sr. System Administrator @ CEIPAL SOFTWARE PVT LTD.</span> (Jun 2020 – Apr 2024)
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Command Chips -->
-            <div class="px-4 py-2.5 bg-slate-900/90 border-t border-slate-800 flex flex-wrap gap-1.5">
-              <button type="button" data-cmd="cat experience.log" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 transition">
-                cat experience.log
-              </button>
-              <button type="button" data-cmd="aws --stack" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 hover:bg-emerald-500/20 text-emerald-300 border border-slate-700 transition">
-                aws --stack
-              </button>
-              <button type="button" data-cmd="cat awards.txt" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 hover:bg-amber-500/20 text-amber-300 border border-slate-700 transition">
-                cat awards.txt
-              </button>
-              <button type="button" data-cmd="cat profile.json" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 hover:bg-purple-500/20 text-purple-300 border border-slate-700 transition">
-                cat profile.json
-              </button>
-              <button type="button" data-cmd="help" class="cmd-chip px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-                help
-              </button>
-            </div>
-
-            <!-- Interactive Input Prompt -->
-            <form id="terminalForm" class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2 font-mono text-xs sm:text-sm">
-<!-- ... existing code ... -->
-      <!-- PROFESSIONAL EXPERIENCE TIMELINE -->
-      <section id="experience" class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-cyan-500 font-semibold">01 // Professional Experience</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Career Progression &amp; Project Ownership</h2>
-          </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Select a role below to inspect responsibilities across Awan Infotech Pvt Ltd. and Ceipal Software Pvt Ltd.
-          </p>
-        </div>
-
-        <!-- Interactive Stage Selector Tabs -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="careerTabs">
-          <!-- Role 1: Awan Infotech -->
-          <button type="button" data-stage="awan" class="career-tab active text-left p-5 rounded-2xl border-2 border-cyan-500 bg-white dark:bg-slate-900 shadow-lg transition-all">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-500">APR 2024 – Till now</span>
-              <i class="fa-solid fa-cloud text-cyan-500 text-lg"></i>
-            </div>
-            <h3 class="text-lg font-bold mt-3 text-slate-900 dark:text-white">Cloud Operations Engineer</h3>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">AWAN INFOTECH PVT LTD. • Project: Ivanti Neurons for ITSM</p>
-          </button>
-
-          <!-- Role 2: Ceipal Software -->
-          <button type="button" data-stage="ceipal" class="career-tab text-left p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 hover:border-emerald-500/60 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-500">Jun 2020 – APR 2024</span>
-              <i class="fa-solid fa-server text-emerald-500 text-lg"></i>
-            </div>
-            <h3 class="text-lg font-bold mt-3 text-slate-900 dark:text-white">Sr. System Administrator</h3>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">CEIPAL SOFTWARE PVT LTD. • AWS, Linux, Firewall &amp; Audits</p>
-          </button>
-        </div>
-
-        <!-- Dynamic Career Stage Details Panel -->
-        <div id="careerDetailPanel" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <!-- Populated by JavaScript -->
-        </div>
-      </section>
-
-      <!-- TECHNICAL PROFILE & SKILL MATRIX -->
-      <section id="skills" class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-500 font-semibold">02 // Technical Profile</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Cloud, DevOps, OS, Security &amp; Virtualization</h2>
-          </div>
-
-          <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap gap-2" id="skillFilters">
-            <button data-filter="all" class="skill-filter active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition">
-              All (5)
-            </button>
-            <button data-filter="aws" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition">
-              AWS Cloud
-            </button>
-            <button data-filter="devops" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition">
-              DevOps &amp; Monitoring
-            </button>
-            <button data-filter="syssec" class="skill-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition">
-              OS, Security &amp; Virt
-            </button>
-          </div>
-        </div>
-
-        <!-- Skill Cards Grid -->
-        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </section>
-
-      <!-- JOB PROFILE & ROLES / RESPONSIBILITIES -->
-      <section id="projects" class="space-y-8">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-500 font-semibold">03 // Job Profile &amp; Responsibilities</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Core Operational Domains &amp; Responsibilities</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-            Click any domain card to inspect detailed day-to-day job profile and roles &amp; responsibilities from your resume.
-          </p>
-        </div>
-
-        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </section>
-
-      <!-- EDUCATION, ACHIEVEMENTS & PERSONAL PROFILE -->
-      <section id="education" class="space-y-8">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-500 font-semibold">04 // Credentials &amp; Recognition</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Education, Achievements &amp; Personal Profile</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Education Card -->
-          <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5">
-            <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
-                <i class="fa-solid fa-graduation-cap"></i>
-              </span>
-              <h3 class="text-lg font-bold">Education</h3>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
-                <div class="flex items-center justify-between gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">
-                  <span>B.E. — ELECTRONICS &amp; COMMUNICATION ENGG</span>
-                  <span>2017</span>
-                </div>
-                <div class="font-semibold text-slate-900 dark:text-white mt-1">Bharathidasan Engineering College</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Affiliated to Anna University Chennai • Score: 63%</div>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
-                <div class="flex items-center justify-between gap-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                  <span>HIGHER SECONDARY</span>
-                  <span>2012</span>
-                </div>
-                <div class="font-semibold text-slate-900 dark:text-white mt-1">Government Boys Higher Secondary School</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Score: 83.3%</div>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
-                <div class="flex items-center justify-between gap-2 font-mono text-xs text-indigo-500 dark:text-indigo-400 font-semibold">
-                  <span>SSLC</span>
-                  <span>2010</span>
-                </div>
-                <div class="font-semibold text-slate-900 dark:text-white mt-1">Government Boys Higher Secondary School</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Score: 91.8%</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Achievements & Personal Profile Card -->
-          <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
-                  <i class="fa-solid fa-trophy"></i>
-                </span>
-                <h3 class="text-lg font-bold">Achievements &amp; Leadership</h3>
-              </div>
-
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-                <li class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
-                  <i class="fa-solid fa-award text-amber-500 mt-1 shrink-0"></i>
-                  <div>
-                    <div class="font-bold text-slate-900 dark:text-white">Extramile Award</div>
-                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Awarded while working at Ceipal Software Pvt Ltd.</div>
-                  </div>
-                </li>
-
-                <li class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-3">
-                  <i class="fa-solid fa-medal text-emerald-500 mt-1 shrink-0"></i>
-                  <div>
-                    <div class="font-bold text-slate-900 dark:text-white">Maestro Award</div>
-                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Awarded at Ceipal Software Pvt Ltd.</div>
-                  </div>
-                </li>
-
-                <li class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-start gap-3">
-                  <i class="fa-solid fa-users-gear text-cyan-500 mt-1 shrink-0"></i>
-                  <div>
-                    <div class="font-bold text-slate-900 dark:text-white">Symposium Organiser</div>
-                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Organised symposium during B.E. graduation</div>
-                  </div>
-                </li>
-
-                <li class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-start gap-3">
-                  <i class="fa-solid fa-campground text-indigo-500 mt-1 shrink-0"></i>
-                  <div>
-                    <div class="font-bold text-slate-900 dark:text-white">NSS Camp Lead</div>
-                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Led the NSS camp during Higher Secondary</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Personal Profile Strip -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 block">DATE OF BIRTH</span>
-                <span class="font-semibold text-slate-900 dark:text-white">09-05-1995</span>
-              </div>
-              <div>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 block">LANGUAGES KNOWN</span>
-                <span class="font-semibold text-slate-900 dark:text-white">English (Read, Speak, Write), Tamil (Read, Speak, Write)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT & GITHUB PAGES DEPLOYMENT SECTION -->
-      <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Contact Card -->
-        <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-500 font-semibold">05 // Connect</span>
-            <h2 class="text-2xl sm:text-3xl font-bold">Get In Touch with SANTHOSHKUMAR R</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-              Available for Cloud Operations, Senior System Administration, and DevOps opportunities. Reach out via email, phone, or LinkedIn.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Copy Email Box -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-              <div class="truncate">
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">EMAIL ADDRESS</div>
-                <div id="displayEmail" class="text-sm font-semibold truncate mt-0.5">rsanthoshkumar9595@gmail.com</div>
-              </div>
-              <button id="copyEmailBtn" class="px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-xs font-semibold shrink-0 transition">
-                <i class="fa-regular fa-copy mr-1"></i>Copy
-              </button>
-            </div>
-
-            <!-- Mobile Number Box -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">MOBILE</div>
-                <a id="displayMobile" href="tel:+917339257674" class="text-sm font-semibold mt-0.5 block hover:text-cyan-500">+91 7339257674</a>
-              </div>
-              <i class="fa-solid fa-mobile-screen-button text-lg text-emerald-500"></i>
-            </div>
-
-            <!-- LinkedIn Link -->
-            <a id="displayLinkedin" href="https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 flex items-center justify-between transition">
-              <div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">LINKEDIN PROFILE</div>
-                <div class="text-sm font-semibold mt-0.5">santhoshkumar-r-9a3b212a2</div>
-              </div>
-              <i class="fa-brands fa-linkedin text-xl text-cyan-500"></i>
-            </a>
-
-            <!-- GitHub Link -->
-            <a id="displayGithub" href="https://github.com/r-santhoshkumar1395" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 flex items-center justify-between transition">
-              <div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">GITHUB PROFILE</div>
-                <div class="text-sm font-semibold mt-0.5">r-santhoshkumar1395</div>
-              </div>
-              <i class="fa-brands fa-github text-xl text-emerald-500"></i>
-            </div>
-
-            <!-- Download/Export Standalone HTML Button -->
-            <button id="downloadHtmlBtn" type="button" class="sm:col-span-2 p-4 rounded-xl bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 border border-cyan-500/30 hover:border-cyan-500 flex items-center justify-between text-left transition">
-              <div>
-                <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400">READY FOR GITHUB PAGES</div>
-                <div class="text-sm font-semibold mt-0.5">Download index.html (Upload to r-santhoshkumar1395.github.io)</div>
-              </div>
-              <i class="fa-solid fa-download text-lg text-cyan-500"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- GitHub Pages Quick-Deploy Card -->
-        <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-slate-900 text-slate-100 border border-slate-800 flex flex-col justify-between space-y-5">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 font-mono text-xs">
-              <i class="fa-solid fa-rocket"></i> GITHUB PAGES HOSTING GUIDE
-            </div>
-            <h3 class="text-xl font-bold">Publish on r-santhoshkumar1395.github.io</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Click <strong>Download index.html</strong>, then follow these steps on your GitHub account (<code class="text-cyan-400">r-santhoshkumar1395</code>):
-            </p>
-          </div>
-
-          <ul class="space-y-3 text-xs sm:text-sm">
-            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/70 border border-slate-700/80">
-              <span class="font-mono font-bold text-emerald-400">01</span>
-              <div>
-                <strong class="text-white">Create Repo:</strong> Create a public repository named <code class="text-cyan-300">r-santhoshkumar1395.github.io</code>.
-              </div>
-            </li>
-            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/70 border border-slate-700/80">
-              <span class="font-mono font-bold text-cyan-400">02</span>
-              <div>
-                <strong class="text-white">Upload &amp; Enable Pages:</strong> Upload <code class="text-cyan-300">index.html</code>, go to <em>Settings &rarr; Pages</em>, select branch <code class="text-cyan-300">main</code>, and visit <code class="text-emerald-300">https://r-santhoshkumar1395.github.io</code>.
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
-        <div>SANTHOSHKUMAR R • Cloud Operations Engineer • +91 7339257674 • rsanthoshkumar9595@gmail.com</div>
-        <div>AWS • Linux • Sonicwall • Git • GitHub • Jenkins • Docker • Grafana &amp; Prometheus</div>
-      </div>
-    </footer>
-
-    <!-- ARCHITECTURE CASE STUDY MODAL -->
-<!-- ... existing code ... -->
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">FULL NAME</label>
-          <input id="inputName" type="text" placeholder="SANTHOSHKUMAR R" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-cyan-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">EMAIL ADDRESS</label>
-          <input id="inputEmail" type="email" placeholder="rsanthoshkumar9595@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-cyan-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">MOBILE NUMBER</label>
-          <input id="inputMobile" type="text" placeholder="+91 7339257674" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-cyan-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">LINKEDIN URL</label>
-          <input id="inputLinkedin" type="url" placeholder="https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-cyan-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">GITHUB URL</label>
-          <input id="inputGithub" type="url" placeholder="https://github.com/r-santhoshkumar1395" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-cyan-500" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-<!-- ... existing code ... -->
-    // ==========================================
-    // 1. DATA DEFINITIONS (EXPERIENCE, SKILLS, RESPONSIBILITIES)
-    // ==========================================
-    const careerStages = {
+    const careerData = {
       awan: {
-        badge: "APR 2024 to Till now • AWAN INFOTECH PVT LTD.",
-        title: "Cloud Operations Engineer — Project: Ivanti Neurons for ITSM",
-        summary: "Managing cloud operations, infrastructure reliability, system administration, and monitoring support for the Ivanti Neurons for ITSM project at Awan Infotech Pvt Ltd.",
-        highlights: [
-          "Supporting and maintaining cloud infrastructure and operational workflows for Ivanti Neurons for ITSM.",
-          "Managing AWS services (EC2, S3, IAM, VPC, Route53, SNS, ELB, CloudWatch, Auto Scaling, RDS) and Linux/Windows system health.",
-          "Monitoring system performance, logs, security controls, backups, and incident resolution to maintain high service availability.",
-          "Collaborating across teams on troubleshooting, audits, runbook documentation, and operational improvements."
-        ],
-        stack: ["AWS Cloud", "Ivanti Neurons for ITSM", "Linux (Ubuntu, Amazon Linux)", "CloudWatch", "IAM & VPC"]
+        role: "Cloud Operations Engineer — AWAN INFOTECH PVT LTD. (APR 2024 to Till now)",
+        project: "Project: Ivanti Neurons for ITSM",
+        points: [
+          "Supporting cloud operations and infrastructure reliability for Ivanti Neurons for ITSM.",
+          "Managing AWS resources, Linux/Windows server health, monitoring, backups, and incident resolution."
+        ]
       },
       ceipal: {
-        badge: "Jun 2020 to APR 2024 • CEIPAL SOFTWARE PVT LTD.",
-        title: "Sr. System Administrator",
-        summary: "Administered AWS cloud environments, UNIX/Linux and Windows servers, Sonicwall firewall policies, backups, vendor procurement, and monthly security/system audits.",
-        highlights: [
-          "Managed AWS ELB, EC2, S3, RDS, SNS, CloudWatch, Route53, VPC (public/private subnets, NACLs, Security Groups), IAM policies/RBAC, AMIs, and snapshots.",
-          "Administered Linux (Ubuntu, Amazon Linux) and Windows servers including routine backups, cron jobs, system/network logging, user accounts, disk space, and process monitoring.",
-          "Handled Sonicwall firewall URL/resource blocklisting and whitelisting for on-premises servers, plus VirtualBox virtual servers.",
-          "Executed monthly internal system, network, and security audits, server procurement/vendor management, performance/downtime reports, and mentoring junior team members; received the Extramile Award and Maestro Award."
-        ],
-        stack: ["AWS (EC2, S3, RDS, VPC, IAM)", "Linux & Windows", "Sonicwall Firewall", "VirtualBox", "Security Audits"]
+        role: "Sr. System Administrator — CEIPAL SOFTWARE PVT LTD. (Jun 2020 to APR 2024)",
+        project: "AWS, Linux/Windows Administration, Sonicwall Firewall & Audits",
+        points: [
+          "Managed AWS S3, IAM, EC2, Route53, VPC (NACLs, Security Groups, public/private networks), SNS, ELB, CloudWatch, Auto Scaling, RDS, AMIs, and snapshots.",
+          "Handled Sonicwall firewall URL/resource blocklisting and whitelisting, VirtualBox virtual servers, routine backups, cron jobs, system/network logging, vendor procurement, and monthly internal system/network/security audits."
+        ]
       }
     };
 
-    const skillsData = [
-      {
-        name: "AWS Cloud",
-        category: "aws",
-        icon: "fa-brands fa-aws",
-        accent: "text-amber-500",
-        level: "S3, IAM, EC2, Route53, VPC",
-        description: "Managing AWS S3, IAM, EC2, Route53, VPC (NACLs, Security Groups, public/private networks), SNS, ELB, CloudWatch, Auto Scaling, RDS, AMIs, and snapshots.",
-        keywords: ["EC2 & Auto Scaling", "VPC, NACL & SG", "S3, IAM & RDS", "ELB, Route53, SNS & CW"]
-      },
-      {
-        name: "DevOps & Monitoring Tools",
-        category: "devops",
-        icon: "fa-solid fa-gears",
-        accent: "text-cyan-500",
-        level: "CI/CD, SCM & Observability",
-        description: "Working with Git, GitHub, Jenkins, Docker Basics, Grafana, and Prometheus for source control, automation workflows, container basics, and infrastructure monitoring.",
-        keywords: ["Git & GitHub", "Jenkins", "Docker Basics", "Grafana & Prometheus"]
-      },
-      {
-        name: "Operating Systems",
-        category: "syssec",
-        icon: "fa-brands fa-linux",
-        accent: "text-emerald-500",
-        level: "Ubuntu, Amazon Linux & Windows",
-        description: "UNIX/Linux and Windows administration: user accounts, permissions, disk space & process monitoring, cron jobs, routine backups, and system/network logging.",
-        keywords: ["Ubuntu & Amazon Linux", "Windows Server", "Cron & Backups", "System & Net Logging"]
-      },
-      {
-        name: "Security & Audits",
-        category: "syssec",
-        icon: "fa-solid fa-shield-halved",
-        accent: "text-rose-500",
-        level: "Sonicwall & Compliance Audits",
-        description: "Configuring Sonicwall firewall blocklisting/whitelisting for on-premises servers, enforcing IAM & network security controls, and leading monthly internal system/network/security audits.",
-        keywords: ["Sonicwall Firewall", "URL/Resource Filtering", "IAM & RBAC", "Monthly Security Audits"]
-      },
-      {
-        name: "Virtualization & ITSM Ops",
-        category: "syssec",
-        icon: "fa-solid fa-server",
-        accent: "text-indigo-500",
-        level: "VirtualBox & Ivanti ITSM",
-        description: "Creating and monitoring VirtualBox virtual servers, supporting Ivanti Neurons for ITSM cloud operations, hardware procurement & vendor management, and disaster recovery.",
-        keywords: ["VirtualBox", "Ivanti Neurons ITSM", "Disaster Recovery", "Vendor Management"]
-      }
+    const skills = [
+      { name: "AWS Cloud", cat: "aws", items: "S3, IAM, EC2, Route53, VPC, SNS, ELB, CloudWatch, Auto Scaling, RDS" },
+      { name: "DevOps & Monitoring", cat: "devops", items: "Git, GitHub, Jenkins, Docker Basics, Grafana, Prometheus" },
+      { name: "Operating Systems", cat: "syssec", items: "Linux (Ubuntu, Amazon Linux), Windows" },
+      { name: "Security & Virtualization", cat: "syssec", items: "Sonicwall Firewall, VirtualBox, Monthly Security Audits" }
     ];
 
-    const projectsData = [
-      {
-        id: "aws-vpc-infra",
-        badge: "AWS & Cloud Architecture",
-        title: "AWS Cloud Infrastructure, VPC Networking & IAM Governance",
-        summary: "Architecting and managing secure AWS environments with segmented public/private subnets, Network ACLs, Security Groups, Route53, ELB, Auto Scaling, RDS, and least-privilege IAM.",
-        metrics: "AWS • EC2, VPC, IAM, RDS, ELB",
-        flow: ["Route53 & ELB", "Public/Private VPC", "Security Groups & NACLs", "EC2 / Auto Scaling / RDS", "CloudWatch & Snapshots"],
-        bullets: [
-          "Architected VPC solutions using Network ACLs, Security Groups, and public/private network configurations.",
-          "Managed IAM policies, groups, users, roles, and role-based access along with S3 buckets and bucket policies.",
-          "Created snapshots and Amazon Machine Images (AMIs) for backups and cloning instances."
-        ],
-        tags: ["AWS", "VPC", "IAM", "S3 & RDS", "CloudWatch"]
-      },
-      {
-        id: "linux-sysadmin-ops",
-        badge: "UNIX / Linux & Windows Ops",
-        title: "Server Administration, Backups, Cron Automation & Troubleshooting",
-        summary: "6+ years of UNIX/Linux (Ubuntu, Amazon Linux) and Windows system administration covering routine backups, scheduled/cron jobs, logging, and day-to-day server troubleshooting.",
-        metrics: "6+ Yrs • Linux & Windows",
-        flow: ["Server Health & Logs", "Cron & Backup Jobs", "User/Disk/Process Checks", "Root-Cause Triage", "Performance Reporting"],
-        bullets: [
-          "Managed routine system backups, scheduled jobs, cron jobs, and system/network logging for maintenance.",
-          "Administered user accounts, profiles, security permissions, disk space, and live process monitoring.",
-          "Troubleshot day-to-day multi-platform server issues and compiled network/system performance and downtime reports."
-        ],
-        tags: ["Linux", "Ubuntu", "Amazon Linux", "Windows", "Backups"]
-      },
-      {
-        id: "firewall-audits-virt",
-        badge: "Security, Firewall & Virtualization",
-        title: "Sonicwall Firewall, VirtualBox Servers & Monthly Internal Audits",
-        summary: "Managing Sonicwall firewall blocklists/whitelists, VirtualBox virtual servers, hardware procurement/vendor management, and monthly system, network, and security audits.",
-        metrics: "Monthly Audits • Sonicwall",
-        flow: ["Sonicwall Policy", "URL/Resource Filter", "VirtualBox VM Ops", "Internal Security Audit", "Vendor & HW Lifecycle"],
-        bullets: [
-          "Handled Sonicwall firewall for blocklisting/whitelisting URLs and network resources accessed by on-premises servers.",
-          "Created and monitored virtual servers using VirtualBox aligned with project and access restriction requirements.",
-          "Led monthly internal system, network, and security audits; handled server procurement, vendor management, and junior team training."
-        ],
-        tags: ["Sonicwall", "VirtualBox", "Security Audits", "Vendor Management"]
-      },
-      {
-        id: "dr-monitoring-itsm",
-        badge: "Reliability, Monitoring & ITSM",
-        title: "Disaster Recovery, Observability & Ivanti Neurons for ITSM",
-        summary: "Protecting data, software, and hardware through disaster recovery operations, Grafana/Prometheus & CloudWatch monitoring, and cloud operations for Ivanti Neurons for ITSM.",
-        metrics: "Awan Infotech • Ivanti ITSM",
-        flow: ["Ivanti ITSM & Cloud Ops", "Grafana / Prometheus / CW", "Incident & DR Execution", "Data & Config Protection", "SLA & Recovery Readiness"],
-        bullets: [
-          "Supporting Cloud Operations at Awan Infotech Pvt Ltd. (Apr 2024 – Till now) on the Ivanti Neurons for ITSM project.",
-          "Coordinated, planned, and implemented network security and disaster recovery operations with timely data backups.",
-          "Monitored system and network performance with Grafana, Prometheus, and CloudWatch to tune capacity and prevent downtime."
-        ],
-        tags: ["Ivanti ITSM", "Grafana", "Prometheus", "Disaster Recovery"]
-      }
+    const responsibilities = [
+      { title: "AWS Cloud & VPC Networking", desc: "Architecting secure VPCs with NACLs, Security Groups, public/private subnets, IAM policies/RBAC, S3 bucket policies, AMIs, and snapshots." },
+      { title: "System & Network Administration", desc: "Managing Linux/Windows servers, user accounts, disk space, process monitoring, cron jobs, routine backups, and system/network logging." },
+      { title: "Firewall, Virtualization & Audits", desc: "Configuring Sonicwall firewall blocklist/whitelist rules, VirtualBox servers, hardware procurement & vendor management, and monthly internal audits." },
+      { title: "Disaster Recovery & Monitoring", desc: "Coordinating network security, disaster recovery operations, performance/downtime reporting, and training junior team members." }
     ];
-// ... existing code ...
-    // ==========================================
-    // 3. INTERACTIVE TERMINAL LOGIC
-    // ==========================================
-    const terminalResponses = {
-      "help": `Available commands:
-  <span class="text-cyan-400">whoami</span>            - View SANTHOSHKUMAR R summary &amp; contact
-  <span class="text-cyan-400">cat experience.log</span>  - View experience at Awan Infotech &amp; Ceipal Software
-  <span class="text-cyan-400">aws --stack</span>       - List AWS services &amp; technical profile
-  <span class="text-cyan-400">cat awards.txt</span>    - View achievements &amp; leadership
-  <span class="text-cyan-400">cat profile.json</span>  - View education &amp; personal profile
-  <span class="text-cyan-400">clear</span>             - Clear terminal screen`,
-      "whoami": `SANTHOSHKUMAR R
-Role: Cloud Operations Engineer @ AWAN INFOTECH PVT LTD. (APR 2024 to Till now)
-Project: Ivanti Neurons for ITSM
-Previous: Sr. System Administrator @ CEIPAL SOFTWARE PVT LTD. (Jun 2020 to APR 2024)
-Mobile: +91 7339257674 | Email: rsanthoshkumar9595@gmail.com
-LinkedIn: https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/
-GitHub: https://github.com/r-santhoshkumar1395`,
-      "cat experience.log": `[APR 2024 - Till now] AWAN INFOTECH PVT LTD.
-  Role: Cloud Operations Engineer | Project: Ivanti Neurons for ITSM
-[Jun 2020 - APR 2024] CEIPAL SOFTWARE PVT LTD.
-  Role: Sr. System Administrator | AWS, Linux, Sonicwall, Audits, DR`,
-      "aws --stack": `AWS: S3, IAM, EC2, Route53, VPC, SNS, ELB, Cloudwatch, Auto Scaling, RDS
-DevOps & Monitoring: Git, GitHub, Jenkins, Docker Basics, Grafana, Prometheus
-OS: Linux (Ubuntu, Amazon Linux), Windows
-Security & Virtualization: Sonicwall firewall, VirtualBox`,
-      "cat awards.txt": `- Extramile Award at Ceipal Software Pvt Ltd.
-- Maestro Award at Ceipal Software Pvt Ltd.
-- Organised Symposium during B.E. graduation
-- Lead the NSS camp during Higher Secondary`,
-      "cat profile.json": `{
-  "education": "B.E. ECE (Bharathidasan Engineering College / Anna University, 63%, 2017) | HSC (83.3%, 2012) | SSLC (91.8%, 2010)",
-  "dob": "09-05-1995",
-  "languages": ["English (Read, Speak, Write)", "Tamil (Read, Speak, Write)"]
-}`
-    };
 
-    function runTerminalCommand(rawCmd) {
-// ... existing code ...
-    function applyProfileData(profile) {
-      if (profile.name) {
-        document.getElementById("displayName").textContent = profile.name;
-        document.title = `${profile.name} | Cloud Operations Engineer`;
-      }
-      if (profile.email) {
-        document.getElementById("displayEmail").textContent = profile.email;
-      }
-      if (profile.mobile) {
-        const mobileEl = document.getElementById("displayMobile");
-        mobileEl.textContent = profile.mobile;
-        mobileEl.href = "tel:" + profile.mobile.replace(/[^+\d]/g, "");
-      }
-      if (profile.linkedin) {
-        document.getElementById("displayLinkedin").href = profile.linkedin;
-      }
-      if (profile.github) {
-        document.getElementById("displayGithub").href = profile.github;
-      }
+    function renderCareer(key) {
+      const d = careerData[key];
+      document.getElementById("careerDetailPanel").innerHTML = `
+        <div class="text-sm font-mono text-cyan-500 font-semibold">${d.role}</div>
+        <div class="font-bold mt-1">${d.project}</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+          ${d.points.map(p => `<li>• ${p}</li>`).join("")}
+        </ul>
+      `;
     }
 
-    // ==========================================
-    // 5. INITIALIZATION & EVENT LISTENERS
-    // ==========================================
+    function renderSkills(filter) {
+      const list = filter === "all" ? skills : skills.filter(s => s.cat === filter);
+      document.getElementById("skillsGrid").innerHTML = list.map(s => `
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-bold text-base">${s.name}</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${s.items}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderResponsibilities() {
+      document.getElementById("projectsGrid").innerHTML = responsibilities.map(r => `
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-bold text-base">${r.title}</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${r.desc}</p>
+        </div>
+      `).join("");
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-      // Default resume profile
-      const defaultProfile = {
-        name: "SANTHOSHKUMAR R",
-        email: "rsanthoshkumar9595@gmail.com",
-        mobile: "+91 7339257674",
-        linkedin: "https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/",
-        github: "https://github.com/r-santhoshkumar1395"
-      };
-      applyProfileData(defaultProfile);
-
-      // Load saved profile customizations from localStorage if available
-      try {
-        const saved = JSON.parse(localStorage.getItem("devopsPortfolioProfile") || "{}");
-        const merged = { ...defaultProfile, ...saved };
-        applyProfileData(merged);
-        document.getElementById("inputName").value = merged.name;
-        document.getElementById("inputEmail").value = merged.email;
-        document.getElementById("inputMobile").value = merged.mobile;
-        document.getElementById("inputLinkedin").value = merged.linkedin;
-        document.getElementById("inputGithub").value = merged.github;
-      } catch (e) {
-        console.warn("Storage unavailable:", e);
-      }
-
-      // Render initial sections
-      renderCareerStage("awan");
+      renderCareer("awan");
       renderSkills("all");
-      renderProjects();
-// ... existing code ...
-      document.getElementById("customizeForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const profile = {
-          name: document.getElementById("inputName").value.trim(),
-          email: document.getElementById("inputEmail").value.trim(),
-          mobile: document.getElementById("inputMobile").value.trim(),
-          linkedin: document.getElementById("inputLinkedin").value.trim(),
-          github: document.getElementById("inputGithub").value.trim()
-        };
-        applyProfileData(profile);
-        try {
-          localStorage.setItem("devopsPortfolioProfile", JSON.stringify(profile));
-        } catch (err) {}
-        customizeModal.classList.add("hidden");
-        showToast("Portfolio details updated!");
+      renderResponsibilities();
+
+      document.querySelectorAll(".career-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".career-tab").forEach(b => b.classList.remove("border-2", "border-cyan-500"));
+          btn.classList.add("border-2", "border-cyan-500");
+          renderCareer(btn.dataset.stage);
+        });
       });
 
-      // Copy Email with execCommand fallback
-      document.getElementById("copyEmailBtn").addEventListener("click", () => {
-        const emailText = document.getElementById("displayEmail").textContent;
-        const tempInput = document.createElement("input");
-        tempInput.value = emailText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        showToast(`Copied ${emailText} to clipboard`);
+      document.querySelectorAll(".skill-filter").forEach(btn => {
+        btn.addEventListener("click", () => renderSkills(btn.dataset.filter));
       });
 
-      // Download standalone customized HTML file for free hosting
-      document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-        const docClone = document.documentElement.cloneNode(true);
-        // Bake current customized text into cloned DOM
-        const currentName = document.getElementById("displayName").textContent;
-        const currentEmail = document.getElementById("displayEmail").textContent;
-        const currentMobile = document.getElementById("displayMobile").textContent;
-        const currentLinkedin = document.getElementById("displayLinkedin").href;
-        const currentGithub = document.getElementById("displayGithub").href;
+      const term = document.getElementById("terminalOutput");
+      const cmdMap = {
+        experience: "Awan Infotech (APR 2024–Till now, Ivanti Neurons for ITSM) | Ceipal Software (Jun 2020–APR 2024, Sr. System Administrator)",
+        aws: "AWS: S3, IAM, EC2, Route53, VPC, SNS, ELB, CloudWatch, Auto Scaling, RDS | DevOps: Git, GitHub, Jenkins, Docker Basics, Grafana, Prometheus",
+        awards: "Extramile Award & Maestro Award at Ceipal Software Pvt Ltd.",
+        contact: "Mobile: +91 7339257674 | Email: rsanthoshkumar9595@gmail.com"
+      };
+      document.querySelectorAll(".cmd-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const line = document.createElement("div");
+          line.className = "text-cyan-300";
+          line.textContent = `$ ${chip.dataset.cmd} -> ${cmdMap[chip.dataset.cmd]}`;
+          term.appendChild(line);
+          term.scrollTop = term.scrollHeight;
+        });
+      });
+      document.getElementById("clearTerminalBtn").addEventListener("click", () => { term.innerHTML = ""; });
 
-        docClone.querySelector("#displayName").textContent = currentName;
-        docClone.querySelector("#displayEmail").textContent = currentEmail;
-        docClone.querySelector("#displayMobile").textContent = currentMobile;
-        docClone.querySelector("#displayLinkedin").setAttribute("href", currentLinkedin);
-        docClone.querySelector("#displayGithub").setAttribute("href", currentGithub);
-
-        const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
-        const blob = new Blob([htmlContent], { type: "text/html" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Downloaded standalone index.html!");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
       });
     });
   </script>
