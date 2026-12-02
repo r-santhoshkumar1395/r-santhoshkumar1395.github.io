@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Santhoshkumar R Portfolio — Editable</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Santhoshkumar R — Senior DevOps Engineer (Level 2) · CBTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
 <style>
@@ -20,42 +19,39 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-img { max-width: 100%; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: var(--body); font-size: 16px; line-height: 1.65;
-  padding-block: 0 4rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem; padding-inline: 16px;
 }
 h1, h2, h3, h4 { font-family: var(--display); margin: 0; line-height: 1.15; }
 a { color: var(--accent); }
 button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); }
 .label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.shell { max-width: 1240px; margin: 0 auto; display: grid; gap: 2rem; }
-@media (min-width: 1000px) { .shell { grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; } }
+.shell { max-width: 1200px; margin: 0 auto; display: grid; gap: 2rem; }
+@media (min-width: 1000px) { .shell { grid-template-columns: 250px minmax(0, 1fr); gap: 3rem; } }
 main { min-width: 0; }
 .side { display: none; }
 @media (min-width: 1000px) {
-  .side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 20px; align-self: start; padding-block: 20px; }
+  .side { display: flex; flex-direction: column; gap: 1.2rem; position: sticky; top: 20px; align-self: start; padding-block: 20px; }
   .topbar { display: none !important; }
 }
-.who { display: flex; gap: 0.8rem; align-items: center; }
-.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; flex: none; }
-.who b { font-family: var(--display); font-size: 1.02rem; display: block; line-height: 1.2; }
+.who { display: flex; gap: 0.75rem; align-items: center; }
+.mark { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; flex: none; }
+.who b { font-family: var(--display); font-size: 1rem; display: block; line-height: 1.2; }
 .who span { font-size: 0.8rem; color: var(--muted); }
 .toc { display: grid; gap: 2px; }
-.toc a { display: flex; align-items: center; gap: 0.7rem; color: var(--muted); text-decoration: none; padding: 0.45rem 0.75rem; border-radius: 10px; font-weight: 500; font-size: 0.94rem; }
+.toc a { color: var(--muted); text-decoration: none; padding: 0.42rem 0.75rem; border-radius: 10px; font-weight: 500; font-size: 0.94rem; }
 .toc a:hover, .toc a.on { color: var(--fg); background: var(--accent-soft); }
 .tools { display: grid; gap: 0.45rem; }
-.tbtn { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.75rem; cursor: pointer; font-size: 0.86rem; }
+.tbtn { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.75rem; cursor: pointer; font-size: 0.86rem; }
 .tbtn.active-edit { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
 .topbar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0.45rem; padding-block: 10px; flex-wrap: wrap; }
 .topbar .who { margin-right: auto; }
-.topbar .mark { width: 36px; height: 36px; border-radius: 10px; }
-.tb { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 0.42rem 0.7rem; cursor: pointer; font-size: 0.82rem; }
+.topbar .mark { width: 34px; height: 34px; border-radius: 10px; }
+.tb { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 0.4rem 0.7rem; cursor: pointer; font-size: 0.82rem; }
 .tb.active-edit { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .edit-bar { background: var(--surface2); border: 1px solid var(--accent); border-radius: 14px; padding: 0.65rem 1rem; margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 body:not(.edit-mode) .edit-bar, body:not(.edit-mode) .e-ctrl { display: none !important; }
@@ -65,36 +61,36 @@ body:not(.edit-mode) .edit-bar, body:not(.edit-mode) .e-ctrl { display: none !im
 .e-btn.del { border-color: var(--bad); color: var(--bad); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
-section { padding-block: 4rem 0; scroll-margin-top: 4.5rem; }
+section { padding-block: 3.5rem 0; scroll-margin-top: 4.5rem; }
 .eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; margin: 0.4rem 0 0.6rem; }
-.sub { color: var(--muted); max-width: 64ch; margin: 0 0 1.5rem; }
-.hero { padding-block: 2.2rem 0; display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) 280px; } }
-.pos { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
-.hero h1 { font-size: clamp(2.5rem, 8vw, 4.3rem); font-weight: 800; margin: 0.7rem 0; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0.35rem 0 0.6rem; }
+.sub { color: var(--muted); max-width: 64ch; margin: 0 0 1.4rem; }
+.hero { padding-block: 2rem 0; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) 250px; } }
+.pos { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; margin: 0.6rem 0; }
 .hero h1 em { font-style: normal; color: var(--accent); }
-.tag { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 3vw, 1.5rem); }
-.lede { color: var(--muted); max-width: 60ch; margin: 1rem 0 0; }
-.target { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.4rem; }
-.pill { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.86rem; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.tag { font-family: var(--display); font-weight: 600; font-size: clamp(1.1rem, 2.8vw, 1.45rem); }
+.lede { color: var(--muted); max-width: 60ch; margin: 0.9rem 0 0; }
+.target { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
+.pill { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; padding: 0.28rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .pill .x-del { cursor: pointer; color: var(--bad); border: 0; background: transparent; font-weight: 700; }
-.cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
-.btn { font-family: var(--display); font-weight: 700; font-size: 0.95rem; text-decoration: none; padding: 0.72rem 1.35rem; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; display: inline-block; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
+.btn { font-family: var(--display); font-weight: 700; font-size: 0.95rem; text-decoration: none; padding: 0.7rem 1.3rem; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; display: inline-block; }
 .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-.photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
-.photo { width: min(100%, 270px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.photo { width: min(100%, 240px); aspect-ratio: 1; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; font-family: var(--display); font-size: 3rem; font-weight: 800; color: var(--accent); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .fact { padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-.fact b { font-family: var(--mono); font-size: 1.6rem; display: block; }
+.fact b { font-family: var(--mono); font-size: 1.5rem; display: block; }
 .fact span { color: var(--muted); font-size: 0.84rem; display: block; }
 .lens { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
-.chip { cursor: pointer; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; }
+.chip { cursor: pointer; padding: 0.42rem 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.25rem; }
-.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
-.cap { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.3rem; display: flex; flex-direction: column; }
+.count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.2rem; }
+.caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.cap { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; display: flex; flex-direction: column; }
 .cap.dim { opacity: 0.28; }
 .cap h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
 .cap p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.93rem; flex: 1; }
@@ -102,12 +98,14 @@ h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; margin: 0.4rem 0
 .tags span.skill-tag { font-family: var(--mono); font-size: 0.74rem; padding: 0.14rem 0.55rem; border-radius: 6px; background: var(--surface2); border: 1px solid var(--line); }
 .roles { display: grid; gap: 0.9rem; }
 details.role { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+details.role[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 details.role summary { list-style: none; cursor: pointer; padding: 1.1rem 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: center; }
 .role .meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .live { font-family: var(--mono); font-size: 0.72rem; color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.5rem; }
 .role .body { padding: 0 1.3rem 1.2rem; }
+.role .proj { display: inline-block; font-family: var(--mono); font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.12rem 0.6rem; margin-bottom: 0.7rem; }
 .role ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; color: var(--muted); }
-.lead, .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.lead, .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
 .contact { display: grid; gap: 1.5rem; }
 @media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
 .rows { display: grid; gap: 0.8rem; }
@@ -125,7 +123,7 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
 <body>
 <div class="shell">
   <aside class="side">
-    <div class="who"><div class="mark" id="side-mark">SR</div><div><b id="side-name">Santhoshkumar R</b><span id="side-role">Sr. DevOps Engineer</span></div></div>
+    <div class="who"><div class="mark" id="side-mark">SR</div><div><b id="side-name">Santhoshkumar R</b><span id="side-role">Sr. DevOps Engineer · Level 2</span></div></div>
     <nav class="toc" id="toc"></nav>
     <div class="tools">
       <button class="tbtn" type="button" data-toggle-edit><span>&#9998; Edit Mode</span><span class="mono" data-edit-state>OFF</span></button>
@@ -151,11 +149,11 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <div class="tag" id="hero-tag"></div>
         <p class="lede" id="hero-lede"></p>
         <div class="target" id="hero-roles"></div>
-        <div class="cta"><a class="btn" href="#capabilities">Explore capabilities</a><a class="btn ghost" href="#contact">Contact me</a></div>
+        <div class="cta"><a class="btn" href="#experience">Work experience</a><a class="btn ghost" href="#contact">Contact me</a></div>
         <button class="e-btn e-ctrl" type="button" id="edit-hero-btn" style="margin-top:0.8rem;">&#9998; Edit Hero</button>
       </div>
       <div class="photo-wrap">
-        <div class="photo"><img id="hero-photo" src="" alt="Santhoshkumar R"></div>
+        <div class="photo" id="hero-photo-box">SR</div>
         <button class="e-btn add e-ctrl" type="button" id="btn-upload-photo">&#128247; Change Photo</button>
         <input type="file" id="photo-file-input" accept="image/*" hidden>
       </div>
@@ -217,272 +215,87 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
 {
   "hero": {
     "initials": "SR",
-    "position": "SR. DEVOPS ENGINEER \u00b7 CBTS TECHNOLOGIES SOLUTIONS INDIA LLP",
+    "position": "SR. DEVOPS ENGINEER (LEVEL 2) · CBTS TECHNOLOGIES SOLUTIONS INDIA LLP",
     "firstName": "Santhoshkumar",
     "lastName": "R",
-    "sideRole": "Sr. DevOps Engineer",
+    "sideRole": "Sr. DevOps Engineer · Level 2",
     "tagline": "I keep cloud infrastructure reliable, secure and recoverable.",
-    "description": "More than nine years in Linux administration, AWS cloud operations and DevOps. I design secure networks, run production systems, set up monitoring, and train the engineers who work with them.",
-    "targetRoles": ["DevOps Lead", "Infrastructure Manager", "SRE SME"],
+    "description": "More than nine years in Linux administration, AWS cloud operations and DevOps. Currently working as Senior DevOps Engineer (Level 2) on the Fifth Third Bank project at CBTS Technologies Solutions India LLP, handling OpenShift, Cash Console, Argo CD GitOps, Jenkins, Terraform, AWS, and Git workflows.",
+    "targetRoles": [
+      "DevOps Lead",
+      "Infrastructure Manager",
+      "SRE SME"
+    ],
     "photo": "",
     "facts": [
       { "val": "9+", "label": "years in infrastructure" },
       { "val": "3", "label": "companies" },
-      { "val": "10", "label": "AWS services" },
+      { "val": "10+", "label": "cloud & DevOps tools" },
       { "val": "2", "label": "company awards" }
     ]
   },
   "capabilities": [
-    { "lenses": ["infra", "devops"], "title": "Cloud infrastructure on AWS", "desc": "Run production workloads across compute, storage, databases and load balancing.", "skills": ["EC2", "S3", "RDS", "ELB", "Auto Scaling"] },
-    { "lenses": ["infra"], "title": "Secure network design", "desc": "VPCs with public and private subnets, security groups, network ACLs and firewall rules.", "skills": ["VPC", "NACL", "Route 53", "SonicWall"] },
-    { "lenses": ["devops"], "title": "CI/CD and containers", "desc": "Automated pipelines and consistent container environments.", "skills": ["Git", "GitHub", "Jenkins", "Docker"] },
-    { "lenses": ["sre", "devops"], "title": "Monitoring and observability", "desc": "Dashboards and alerts for system health and downtime.", "skills": ["Prometheus", "Grafana", "CloudWatch", "SNS"] }
-  ],
-  "experience": [
-    { "title": "Sr. DevOps Engineer", "current": true, "company": "CBTS Technologies Solutions India LLP", "period": "Feb 2026 to present", "bullets": ["Senior DevOps role covering cloud infrastructure, CI/CD and monitoring."] },
-    { "title": "Cloud Operations Engineer", "current": false, "company": "Awan Infotech Pvt Ltd", "period": "Apr 2024 to Feb 2026", "bullets": ["Operated cloud environment behind Ivanti Neurons for ITSM.", "Managed AWS EC2, ELB, S3, RDS, SNS and CloudWatch."] },
-    { "title": "Sr. System Administrator", "current": false, "company": "Ceipal Software Pvt Ltd", "period": "Jun 2020 to Apr 2024", "bullets": ["Designed secure VPCs, NACLs, security groups and subnets.", "Managed IAM, S3 policies, snapshots, AMIs, cron jobs and SonicWall rules.", "Conducted monthly audits, vendor procurement and team training."] }
-  ],
-  "leadership": [
-    { "title": "Training and standards", "desc": "Standardized job tasks and trained junior team members." },
-    { "title": "Vendor management", "desc": "Managed hardware procurement, servers, network devices and vendors." },
-    { "title": "Audit discipline", "desc": "Ran monthly system, network and security audits and downtime reports." },
-    { "title": "Recognition", "desc": "Maestro Award and Extramile Award at Ceipal Software." }
-  ],
-  "education": [
-    { "year": "2017", "title": "B.E. Electronics and Communication Engineering", "desc": "Bharathidasan Engineering College, Anna University, Chennai." },
-    { "year": "2012", "title": "Higher Secondary", "desc": "Government Boys Higher Secondary School." },
-    { "year": "2010", "title": "SSLC", "desc": "Government Boys Higher Secondary School." }
-  ],
-  "contact": {
-    "subtitle": "Open to DevOps Lead, Infrastructure Manager and SRE opportunities.",
-    "email": "rsanthoshkumar9595@gmail.com",
-    "linkedinText": "santhoshkumar-r-9a3b212a2",
-    "linkedinUrl": "https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/",
-    "githubText": "github.com/r-santhoshkumar1395",
-    "githubUrl": "https://github.com/r-santhoshkumar1395"
-  }
-}
-</script>
-<script>
-(function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var KEY = "sr-portfolio-v3";
-  var seed = JSON.parse($("#portfolio-seed").textContent);
-  var state = null, editMode = false, lens = "all", onSaveCb = null;
-
-  function load() {
-    try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.hero) return d; } catch (e) {}
-    return JSON.parse(JSON.stringify(seed));
-  }
-  function save(msg) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    var t = $("#toast"); t.textContent = msg || "Saved"; t.hidden = false;
-    clearTimeout(t._t); t._t = setTimeout(function () { t.hidden = true; }, 1800);
-  }
-  state = load();
-
-  function setEdit(v) {
-    editMode = !!v;
-    document.body.classList.toggle("edit-mode", editMode);
-    $$("[data-edit-state]").forEach(function (el) { el.textContent = editMode ? "ON" : "OFF"; });
-    $$("[data-toggle-edit]").forEach(function (el) { el.classList.toggle("active-edit", editMode); });
-    render();
-  }
-  $$("[data-toggle-edit]").forEach(function (b) { b.addEventListener("click", function () { setEdit(!editMode); }); });
-  $$("[data-save-all]").forEach(function (b) { b.addEventListener("click", function () { save("Saved locally"); }); });
-  $$("[data-reset-all]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      localStorage.removeItem(KEY);
-      state = JSON.parse(JSON.stringify(seed));
-      render(); save("Reset to default");
-    });
-  });
-
-  function modal(title, fields, cb) {
-    $("#modal-title").textContent = title;
-    var body = $("#modal-body"); body.innerHTML = "";
-    fields.forEach(function (f) {
-      var wrap = document.createElement("div"); wrap.className = "m-field";
-      var lab = document.createElement("label"); lab.textContent = f.label; wrap.appendChild(lab);
-      var inp = f.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
-      inp.value = f.value || ""; inp.setAttribute("data-k", f.key);
-      wrap.appendChild(inp); body.appendChild(wrap);
-    });
-    onSaveCb = function () {
-      var out = {};
-      fields.forEach(function (f) { out[f.key] = body.querySelector('[data-k="' + f.key + '"]').value; });
-      cb(out); $("#edit-modal").hidden = true; save("Updated"); render();
-    };
-    $("#edit-modal").hidden = false;
-  }
-  $("#modal-cancel").addEventListener("click", function () { $("#edit-modal").hidden = true; });
-  $("#modal-save").addEventListener("click", function () { if (onSaveCb) onSaveCb(); });
-
-  function render() {
-    var h = state.hero, full = (h.firstName + " " + h.lastName).trim();
-    $("#side-mark").textContent = h.initials; $("#top-mark").textContent = h.initials;
-    $("#side-name").textContent = full; $("#top-name").textContent = full;
-    $("#side-role").textContent = h.sideRole; $("#footer-copy").textContent = "© 2026 " + full;
-    $("#hero-pos").textContent = h.position;
-    $("#hero-name").innerHTML = "";
-    $("#hero-name").appendChild(document.createTextNode(h.firstName + " "));
-    var em = document.createElement("em"); em.textContent = h.lastName; $("#hero-name").appendChild(em);
-    $("#hero-tag").textContent = h.tagline; $("#hero-lede").textContent = h.description;
-    if (h.photo) $("#hero-photo").src = h.photo;
-
-    var rb = $("#hero-roles"); rb.innerHTML = '<span class="label">Target roles</span>';
-    (h.targetRoles || []).forEach(function (r, i) {
-      var p = document.createElement("span"); p.className = "pill"; p.textContent = r;
-      if (editMode) {
-        var x = document.createElement("button"); x.className = "x-del"; x.textContent = "×";
-        x.onclick = function () { state.hero.targetRoles.splice(i, 1); save(); render(); };
-        p.appendChild(x);
-      }
-      rb.appendChild(p);
-    });
-
-    var fb = $("#hero-facts"); fb.innerHTML = "";
-    (h.facts || []).forEach(function (f) {
-      var d = document.createElement("div"); d.className = "fact";
-      d.innerHTML = "<b></b><span></span>";
-      d.querySelector("b").textContent = f.val; d.querySelector("span").textContent = f.label;
-      fb.appendChild(d);
-    });
-
-    var cb = $("#caps"); cb.innerHTML = ""; var m = 0;
-    (state.capabilities || []).forEach(function (c, i) {
-      var hit = lens === "all" || (c.lenses || []).indexOf(lens) > -1;
-      if (hit) m++;
-      var art = document.createElement("article"); art.className = "cap" + (!hit ? " dim" : "");
-      art.innerHTML = "<h3></h3><p></p><div class='tags'></div>";
-      art.querySelector("h3").textContent = c.title; art.querySelector("p").textContent = c.desc;
-      var tg = art.querySelector(".tags");
-      (c.skills || []).forEach(function (s) { var sp = document.createElement("span"); sp.className = "skill-tag"; sp.textContent = s; tg.appendChild(sp); });
-      if (editMode) {
-        var act = document.createElement("div"); act.className = "card-actions";
-        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Remove";
-        db.onclick = function () { state.capabilities.splice(i, 1); save(); render(); };
-        act.appendChild(db); art.appendChild(act);
-      }
-      cb.appendChild(art);
-    });
-    $("#count").textContent = m + " of " + state.capabilities.length + " capabilities";
-
-    var rl = $("#roles-list"); rl.innerHTML = "";
-    (state.experience || []).forEach(function (r) {
-      var det = document.createElement("details"); det.className = "role"; det.open = true;
-      var sum = document.createElement("summary");
-      var h3 = document.createElement("h3"); h3.textContent = r.title;
-      if (r.current) { var lv = document.createElement("span"); lv.className = "live"; lv.textContent = "current"; h3.appendChild(lv); }
-      var meta = document.createElement("div"); meta.className = "meta";
-      meta.innerHTML = "<span></span><span></span>";
-      meta.children[0].textContent = r.company; meta.children[1].textContent = r.period;
-      sum.appendChild(h3); sum.appendChild(meta);
-      var body = document.createElement("div"); body.className = "body";
-      var ul = document.createElement("ul");
-      (r.bullets || []).forEach(function (b) { var li = document.createElement("li"); li.textContent = b; ul.appendChild(li); });
-      body.appendChild(ul); det.appendChild(sum); det.appendChild(body); rl.appendChild(det);
-    });
-
-    var ll = $("#lead-list"); ll.innerHTML = "";
-    (state.leadership || []).forEach(function (x) {
-      var a = document.createElement("article"); a.className = "cap";
-      a.innerHTML = "<h3></h3><p></p>";
-      a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc; ll.appendChild(a);
-    });
-
-    var el = $("#edu-list"); el.innerHTML = "";
-    (state.education || []).forEach(function (x) {
-      var a = document.createElement("article"); a.className = "cap";
-      a.innerHTML = "<div class='label'></div><h3></h3><p></p>";
-      a.querySelector(".label").textContent = x.year; a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc; el.appendChild(a);
-    });
-
-    var c = state.contact; $("#contact-sub").textContent = c.subtitle;
-    var rows = $("#contact-rows"); rows.innerHTML = "";
-    var emCard = document.createElement("div"); emCard.className = "cap";
-    emCard.innerHTML = "<div class='label'>Email</div><code></code>";
-    emCard.querySelector("code").textContent = c.email; rows.appendChild(emCard);
-
-    var sl = $("#side-links"); sl.innerHTML = "";
-    [["LinkedIn", c.linkedinUrl], ["GitHub", c.githubUrl]].forEach(function (pair) {
-      if (!pair[1]) return;
-      var a = document.createElement("a"); a.href = pair[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = pair[0]; sl.appendChild(a);
-    });
-  }
-
-  $("#edit-hero-btn").addEventListener("click", function () {
-    var h = state.hero;
-    modal("Edit Hero", [
-      { key: "firstName", label: "First Name", value: h.firstName },
-      { key: "lastName", label: "Last Name", value: h.lastName },
-      { key: "tagline", label: "Tagline", value: h.tagline },
-      { key: "description", label: "Description", type: "textarea", value: h.description }
-    ], function (d) { Object.assign(state.hero, d); });
-  });
-
-  $("#add-cap-btn").addEventListener("click", function () {
-    modal("Add Capability", [
-      { key: "title", label: "Title" },
-      { key: "desc", label: "Description", type: "textarea" },
-      { key: "skills", label: "Skills (comma separated)" }
-    ], function (d) {
-      if (!d.title.trim()) return;
-      state.capabilities.push({ title: d.title.trim(), desc: d.desc.trim(), skills: d.skills.split(",").map(function (s) { return s.trim(); }).filter(Boolean), lenses: ["devops", "infra", "sre"] });
-    });
-  });
-
-  $("#add-exp-btn").addEventListener("click", function () {
-    modal("Add Role", [
-      { key: "title", label: "Role Title" },
-      { key: "company", label: "Company" },
-      { key: "period", label: "Period" },
-      { key: "bullets", label: "Points (one per line)", type: "textarea" }
-    ], function (d) {
-      if (!d.title.trim()) return;
-      state.experience.unshift({ title: d.title.trim(), company: d.company.trim(), period: d.period.trim(), current: false, bullets: d.bullets.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) });
-    });
-  });
-
-  $("#edit-contact-btn").addEventListener("click", function () {
-    var c = state.contact;
-    modal("Edit Contact", [
-      { key: "subtitle", label: "Subtitle", value: c.subtitle },
-      { key: "email", label: "Email", value: c.email },
-      { key: "githubUrl", label: "GitHub URL", value: c.githubUrl }
-    ], function (d) { Object.assign(state.contact, d); });
-  });
-
-  $("#btn-upload-photo").addEventListener("click", function () { $("#photo-file-input").click(); });
-  $("#photo-file-input").addEventListener("change", function (e) {
-    var f = e.target.files && e.target.files[0]; if (!f) return;
-    var r = new FileReader();
-    r.onload = function (ev) { state.hero.photo = ev.target.result; save("Photo updated"); render(); };
-    r.readAsDataURL(f);
-  });
-
-  $$("[data-lens]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      $$("[data-lens]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      lens = b.getAttribute("data-lens"); render();
-    });
-  });
-
-  $("#form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var n = $("#f-name").value.trim(), m = $("#f-msg").value.trim();
-    window.location.href = "mailto:" + state.contact.email + "?subject=" + encodeURIComponent("Portfolio enquiry") + "&body=" + encodeURIComponent((m || "Hello") + (n ? "\n\n" + n : ""));
-  });
-
-  var toc = $("#toc");
-  [["home", "Home"], ["capabilities", "Capabilities"], ["experience", "Experience"], ["leadership", "Leadership"], ["education", "Education"], ["contact", "Contact"]].forEach(function (s) {
-    var a = document.createElement("a"); a.href = "#" + s[0]; a.textContent = s[1]; toc.appendChild(a);
-  });
-
-  render();
-})();
-</script>
-</body>
-</html>
+    {
+      "lenses": ["devops", "infra"],
+      "title": "Container & OpenShift operations",
+      "desc": "Managing container workloads on OpenShift and Cash Console (Container Application and System Hosting).",
+      "skills": ["OpenShift", "Cash Console", "Docker"]
+    },
+    {
+      "lenses": ["devops"],
+      "title": "GitOps & CI/CD pipelines",
+      "desc": "Tenant GitOps workflows, Argo CD deployments, Jenkins pipelines, and Git-centric version control.",
+      "skills": ["Argo CD", "Tenant GitOps", "Jenkins", "Git"]
+    },
+    {
+      "lenses": ["infra", "devops"],
+      "title": "Infrastructure as Code & AWS",
+      "desc": "Provisioning and operating cloud infrastructure on AWS with Terraform across secure banking environments.",
+      "skills": ["Terraform", "AWS", "EC2", "S3", "RDS", "ELB"]
+    },
+    {
+      "lenses": ["infra"],
+      "title": "Secure ODC & network security",
+      "desc": "Operating within a secure ODC for a banking project with VPCs, subnets, NACLs, security groups, and SonicWall rules.",
+      "skills": ["Secure ODC", "VPC", "NACL", "Route 53", "SonicWall"]
+    },
+    {
+      "lenses": ["devops"],
+      "title": "Developer & workflow tooling",
+      "desc": "Daily engineering, repository management, and configuration workflows in VS Code and Git.",
+      "skills": ["VS Code", "Git", "GitHub"]
+    },
+    {
+      "lenses": ["infra"],
+      "title": "Access and identity",
+      "desc": "Role-based access to AWS through IAM users, groups, roles and policies.",
+      "skills": ["IAM", "S3 policies"]
+    },
+    {
+      "lenses": ["sre", "devops"],
+      "title": "Monitoring and observability",
+      "desc": "Dashboards and alerts that show health, performance and downtime.",
+      "skills": ["Prometheus", "Grafana", "CloudWatch", "SNS"]
+    },
+    {
+      "lenses": ["sre", "infra"],
+      "title": "Backup and disaster recovery",
+      "desc": "Scheduled backups, snapshots and AMIs, plus recovery operations when systems fail.",
+      "skills": ["AMI", "Snapshots", "cron"]
+    },
+    {
+      "lenses": ["sre"],
+      "title": "Incident troubleshooting",
+      "desc": "Day-to-day diagnosis of server, network and application problems across platforms.",
+      "skills": ["Linux", "Logs", "Networking"]
+    },
+    {
+      "lenses": ["sre"],
+      "title": "Reliability targets",
+      "desc": "Uptime targets and error budgets, so reliability work is measured.",
+      "skills": ["SLO", "Error budget"]
+    },
+    {
+      "lenses": ["lead", "infra"],
+      "title": "Audit and reporting",
+      "desc": "Monthly internal audits of systems, networks and security, with reports on
