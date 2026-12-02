@@ -82,7 +82,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0.35rem 0 
 .photo { width: min(100%, 240px); aspect-ratio: 1; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; font-family: var(--display); font-size: 3rem; font-weight: 800; color: var(--accent); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.fact { padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.fact { padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
 .fact b { font-family: var(--mono); font-size: 1.5rem; display: block; }
 .fact span { color: var(--muted); font-size: 0.84rem; display: block; }
 .lens { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -128,6 +128,7 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="tools">
       <button class="tbtn" type="button" data-toggle-edit><span>&#9998; Edit Mode</span><span class="mono" data-edit-state>OFF</span></button>
       <button class="tbtn" type="button" data-save-all><span>&#128190; Save All</span><span class="mono">Local</span></button>
+      <button class="tbtn" type="button" data-export-html><span>&#11015; Download HTML</span></button>
       <button class="tbtn" type="button" data-reset-all><span>&#8634; Reset Default</span></button>
     </div>
     <div class="links" id="side-links"></div>
@@ -137,10 +138,14 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <div class="who"><div class="mark" id="top-mark">SR</div><div><b id="top-name">Santhoshkumar R</b></div></div>
       <button class="tb" type="button" data-toggle-edit>&#9998; Edit: <span data-edit-state>OFF</span></button>
       <button class="tb" type="button" data-save-all>&#128190; Save</button>
+      <button class="tb" type="button" data-export-html>&#11015; Export</button>
     </div>
     <div class="edit-bar">
-      <span class="mono" style="font-size:0.8rem;color:var(--accent);">&#9998; EDIT MODE ACTIVE</span>
-      <button class="e-btn save" type="button" data-save-all>&#128190; Save Changes</button>
+      <span class="mono" style="font-size:0.8rem;color:var(--accent);">&#9998; EDIT MODE ACTIVE — Click Edit on any card/section</span>
+      <div style="display:flex;gap:0.4rem;">
+        <button class="e-btn save" type="button" data-save-all>&#128190; Save Browser</button>
+        <button class="e-btn add" type="button" data-export-html>&#11015; Download Updated File</button>
+      </div>
     </div>
     <header class="hero" id="home">
       <div>
@@ -150,7 +155,7 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <p class="lede" id="hero-lede"></p>
         <div class="target" id="hero-roles"></div>
         <div class="cta"><a class="btn" href="#experience">Work experience</a><a class="btn ghost" href="#contact">Contact me</a></div>
-        <button class="e-btn e-ctrl" type="button" id="edit-hero-btn" style="margin-top:0.8rem;">&#9998; Edit Hero</button>
+        <button class="e-btn e-ctrl" type="button" id="edit-hero-btn" style="margin-top:0.8rem;">&#9998; Edit Hero &amp; Roles</button>
       </div>
       <div class="photo-wrap">
         <div class="photo" id="hero-photo-box">SR</div>
@@ -176,11 +181,11 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <div class="roles" id="roles-list"></div>
     </section>
     <section id="leadership">
-      <div class="sec-head"><div><span class="eyebrow">Leadership</span><h2>Ownership</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow">Leadership</span><h2>Ownership</h2></div><button class="e-btn add e-ctrl" type="button" id="add-lead-btn">+ Add Item</button></div>
       <div class="lead" id="lead-list"></div>
     </section>
     <section id="education">
-      <div class="sec-head"><div><span class="eyebrow">Education</span><h2>Background</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow">Education</span><h2>Background</h2></div><button class="e-btn add e-ctrl" type="button" id="add-edu-btn">+ Add Education</button></div>
       <div class="edu" id="edu-list"></div>
     </section>
     <section id="contact">
@@ -298,4 +303,497 @@ footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     {
       "lenses": ["lead", "infra"],
       "title": "Audit and reporting",
-      "desc": "Monthly internal audits of systems, networks and security, with reports on
+      "desc": "Monthly internal audits of systems, networks and security, with reports on performance and downtime.",
+      "skills": ["Audits", "Reports"]
+    },
+    {
+      "lenses": ["lead"],
+      "title": "Team enablement",
+      "desc": "Standardized job tasks and trained junior engineers on project requirements.",
+      "skills": ["Training", "Standards"]
+    },
+    {
+      "lenses": ["lead", "infra"],
+      "title": "Vendor and procurement",
+      "desc": "Procured and configured servers and network devices, and managed hardware vendors.",
+      "skills": ["Vendors", "Procurement"]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior DevOps Engineer (Level 2)",
+      "current": true,
+      "company": "CBTS Technologies Solutions India LLP",
+      "period": "Feb 2026 to present",
+      "project": "Project: Fifth Third Bank · Level 2 · Secure ODC",
+      "bullets": [
+        "Working as Senior DevOps Engineer (Level 2) on the Fifth Third Bank project within a secure ODC at CBTS Technologies Solutions India LLP.",
+        "Managing OpenShift and Cash Console (Container Application and System Hosting).",
+        "Working with Tenant GitOps, Argo CD, CI/CD pipelines, and primarily Git for source control and workflows.",
+        "Using Jenkins, Terraform, and AWS for infrastructure automation, provisioning, and banking project operations.",
+        "Using VS Code as primary editor/workspace for configurations, scripts, and Git operations."
+      ]
+    },
+    {
+      "title": "Cloud Operations Engineer",
+      "current": false,
+      "company": "Awan Infotech Pvt Ltd",
+      "period": "Apr 2024 to Jan 31, 2026 (Last working day: Jan 31)",
+      "project": "Project: Ivanti Neurons for ITSM",
+      "bullets": [
+        "Operated the cloud environment behind Ivanti Neurons for ITSM through last working day Jan 31.",
+        "Managed AWS services including EC2, ELB, S3, RDS, SNS and CloudWatch."
+      ]
+    },
+    {
+      "title": "Sr. System Administrator",
+      "current": false,
+      "company": "Ceipal Software Pvt Ltd",
+      "period": "Jun 2020 to Apr 2024",
+      "project": "",
+      "bullets": [
+        "Designed secure VPCs with network ACLs, security groups, and public and private subnets.",
+        "Managed IAM users, groups, roles and policies, and S3 bucket policies.",
+        "Created snapshots and AMIs for backup and for cloning instances.",
+        "Ran routine backups, cron jobs, system logging and network logging.",
+        "Managed SonicWall allow and block lists for on-premises servers.",
+        "Ran monthly audits of systems, networks and security, and reported on performance and downtime.",
+        "Handled hardware procurement and vendor management.",
+        "Standardized job tasks and trained junior team members."
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Training and standards",
+      "desc": "Standardized job tasks and trained junior team members on project requirements."
+    },
+    {
+      "title": "Vendor management",
+      "desc": "Procured and configured servers and network devices, and managed vendors for hardware."
+    },
+    {
+      "title": "Audit discipline",
+      "desc": "Ran monthly audits of systems, networks and security, with reports on performance and downtime."
+    },
+    {
+      "title": "Recognition",
+      "desc": "Maestro Award and Extramile Award at Ceipal Software."
+    }
+  ],
+  "education": [
+    {
+      "year": "2017",
+      "title": "B.E. Electronics and Communication Engineering",
+      "desc": "Bharathidasan Engineering College, Anna University, Chennai."
+    },
+    {
+      "year": "2012",
+      "title": "Higher Secondary",
+      "desc": "Government Boys Higher Secondary School."
+    },
+    {
+      "year": "2010",
+      "title": "SSLC",
+      "desc": "Government Boys Higher Secondary School."
+    }
+  ],
+  "contact": {
+    "subtitle": "If you are hiring for a DevOps lead, infrastructure manager or SRE role, send me a message.",
+    "email": "rsanthoshkumar9595@gmail.com",
+    "linkedinText": "santhoshkumar-r-9a3b212a2",
+    "linkedinUrl": "https://www.linkedin.com/in/santhoshkumar-r-9a3b212a2/",
+    "githubText": "github.com/r-santhoshkumar1395",
+    "githubUrl": "https://github.com/r-santhoshkumar1395"
+  }
+}
+</script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = "sr-portfolio-cbts-v3";
+  var seed = JSON.parse($("#portfolio-seed").textContent);
+  var state = null, editMode = false, lens = "all", onSaveCb = null;
+
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.hero && d.experience) return d; } catch (e) {}
+    return JSON.parse(JSON.stringify(seed));
+  }
+  function save(msg) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var t = $("#toast"); t.textContent = msg || "Saved"; t.hidden = false;
+    clearTimeout(t._t); t._t = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+  state = load();
+
+  function setEdit(v) {
+    editMode = !!v;
+    document.body.classList.toggle("edit-mode", editMode);
+    $$("[data-edit-state]").forEach(function (el) { el.textContent = editMode ? "ON" : "OFF"; });
+    $$("[data-toggle-edit]").forEach(function (el) { el.classList.toggle("active-edit", editMode); });
+    render();
+  }
+  $$("[data-toggle-edit]").forEach(function (b) { b.addEventListener("click", function () { setEdit(!editMode); }); });
+  $$("[data-save-all]").forEach(function (b) { b.addEventListener("click", function () { save("Saved locally"); }); });
+  $$("[data-reset-all]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      localStorage.removeItem(KEY);
+      state = JSON.parse(JSON.stringify(seed));
+      render(); save("Reset to default");
+    });
+  });
+
+  $$("[data-export-html]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var wasEdit = editMode;
+      if (wasEdit) setEdit(false);
+      var docClone = document.documentElement.cloneNode(true);
+      var seedTag = docClone.querySelector("#portfolio-seed");
+      if (seedTag) seedTag.textContent = "\n" + JSON.stringify(state, null, 2) + "\n";
+      var blob = new Blob(["<!doctype html>\n" + docClone.outerHTML], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "portfolio-updated.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      if (wasEdit) setEdit(true);
+      save("Downloaded portfolio-updated.html");
+    });
+  });
+
+  function modal(title, fields, cb) {
+    $("#modal-title").textContent = title;
+    var body = $("#modal-body"); body.innerHTML = "";
+    fields.forEach(function (f) {
+      var wrap = document.createElement("div"); wrap.className = "m-field";
+      var lab = document.createElement("label"); lab.textContent = f.label; wrap.appendChild(lab);
+      var inp = f.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+      if (f.type === "textarea") inp.rows = f.rows || 4;
+      inp.value = f.value || ""; inp.setAttribute("data-k", f.key);
+      wrap.appendChild(inp); body.appendChild(wrap);
+    });
+    onSaveCb = function () {
+      var out = {};
+      fields.forEach(function (f) { out[f.key] = body.querySelector('[data-k="' + f.key + '"]').value; });
+      cb(out); $("#edit-modal").hidden = true; save("Updated"); render();
+    };
+    $("#edit-modal").hidden = false;
+  }
+  $("#modal-cancel").addEventListener("click", function () { $("#edit-modal").hidden = true; });
+  $("#modal-save").addEventListener("click", function () { if (onSaveCb) onSaveCb(); });
+
+  function render() {
+    var h = state.hero, full = (h.firstName + " " + h.lastName).trim();
+    $("#side-mark").textContent = h.initials; $("#top-mark").textContent = h.initials;
+    $("#side-name").textContent = full; $("#top-name").textContent = full;
+    $("#side-role").textContent = h.sideRole; $("#footer-copy").textContent = "© 2026 " + full;
+    $("#hero-pos").textContent = h.position;
+    $("#hero-name").innerHTML = "";
+    $("#hero-name").appendChild(document.createTextNode(h.firstName + " "));
+    var em = document.createElement("em"); em.textContent = h.lastName; $("#hero-name").appendChild(em);
+    $("#hero-tag").textContent = h.tagline; $("#hero-lede").textContent = h.description;
+
+    var pbox = $("#hero-photo-box"); pbox.innerHTML = "";
+    if (h.photo) {
+      var img = document.createElement("img"); img.src = h.photo; img.alt = full; pbox.appendChild(img);
+    } else {
+      pbox.textContent = h.initials || "SR";
+    }
+
+    var rb = $("#hero-roles"); rb.innerHTML = '<span class="label">Target roles</span>';
+    (h.targetRoles || []).forEach(function (r, i) {
+      var p = document.createElement("span"); p.className = "pill"; p.textContent = r;
+      if (editMode) {
+        var x = document.createElement("button"); x.className = "x-del"; x.textContent = "×";
+        x.onclick = function () { state.hero.targetRoles.splice(i, 1); save(); render(); };
+        p.appendChild(x);
+      }
+      rb.appendChild(p);
+    });
+    if (editMode) {
+      var addRolePill = document.createElement("button");
+      addRolePill.className = "e-btn add";
+      addRolePill.textContent = "+ Role";
+      addRolePill.onclick = function () {
+        modal("Add Target Role", [{ key: "role", label: "Target Role Name" }], function (d) {
+          if (d.role.trim()) state.hero.targetRoles.push(d.role.trim());
+        });
+      };
+      rb.appendChild(addRolePill);
+    }
+
+    var fb = $("#hero-facts"); fb.innerHTML = "";
+    (h.facts || []).forEach(function (f, i) {
+      var d = document.createElement("div"); d.className = "fact";
+      d.innerHTML = "<div><b></b><span></span></div>";
+      d.querySelector("b").textContent = f.val; d.querySelector("span").textContent = f.label;
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var eb = document.createElement("button"); eb.className = "e-btn"; eb.textContent = "Edit";
+        eb.onclick = function () {
+          modal("Edit Highlight Stat", [
+            { key: "val", label: "Number / Value", value: f.val },
+            { key: "label", label: "Label", value: f.label }
+          ], function (d) {
+            state.hero.facts[i] = { val: d.val.trim(), label: d.label.trim() };
+          });
+        };
+        act.appendChild(eb); d.appendChild(act);
+      }
+      fb.appendChild(d);
+    });
+
+    var cb = $("#caps"); cb.innerHTML = ""; var m = 0;
+    (state.capabilities || []).forEach(function (c, i) {
+      var hit = lens === "all" || (c.lenses || []).indexOf(lens) > -1;
+      if (hit) m++;
+      var art = document.createElement("article"); art.className = "cap" + (!hit ? " dim" : "");
+      art.innerHTML = "<h3></h3><p></p><div class='tags'></div>";
+      art.querySelector("h3").textContent = c.title; art.querySelector("p").textContent = c.desc;
+      var tg = art.querySelector(".tags");
+      (c.skills || []).forEach(function (s) { var sp = document.createElement("span"); sp.className = "skill-tag"; sp.textContent = s; tg.appendChild(sp); });
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var eb = document.createElement("button"); eb.className = "e-btn"; eb.textContent = "Edit";
+        eb.onclick = function () {
+          modal("Edit Capability", [
+            { key: "title", label: "Title", value: c.title },
+            { key: "desc", label: "Description", type: "textarea", value: c.desc },
+            { key: "skills", label: "Skills (comma separated)", value: (c.skills || []).join(", ") },
+            { key: "lenses", label: "Categories (devops, infra, sre, lead)", value: (c.lenses || []).join(", ") }
+          ], function (d) {
+            state.capabilities[i] = {
+              title: d.title.trim(),
+              desc: d.desc.trim(),
+              skills: d.skills.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+              lenses: d.lenses.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean)
+            };
+          });
+        };
+        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Delete";
+        db.onclick = function () { state.capabilities.splice(i, 1); save("Removed"); render(); };
+        act.appendChild(eb); act.appendChild(db); art.appendChild(act);
+      }
+      cb.appendChild(art);
+    });
+    $("#count").textContent = m + " of " + state.capabilities.length + " capabilities";
+
+    var rl = $("#roles-list"); rl.innerHTML = "";
+    (state.experience || []).forEach(function (r, idx) {
+      var det = document.createElement("details"); det.className = "role"; det.open = true;
+      var sum = document.createElement("summary");
+      var h3 = document.createElement("h3"); h3.textContent = r.title;
+      if (r.current) { var lv = document.createElement("span"); lv.className = "live"; lv.textContent = "current"; h3.appendChild(lv); }
+      var meta = document.createElement("div"); meta.className = "meta";
+      meta.innerHTML = "<span></span><span></span>";
+      meta.children[0].textContent = r.company; meta.children[1].textContent = r.period;
+      sum.appendChild(h3); sum.appendChild(meta);
+      var body = document.createElement("div"); body.className = "body";
+      if (r.project) { var pr = document.createElement("span"); pr.className = "proj"; pr.textContent = r.project; body.appendChild(pr); }
+      var ul = document.createElement("ul");
+      (r.bullets || []).forEach(function (b) { var li = document.createElement("li"); li.textContent = b; ul.appendChild(li); });
+      body.appendChild(ul);
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var eb = document.createElement("button"); eb.className = "e-btn"; eb.textContent = "Edit Role";
+        eb.onclick = function () {
+          modal("Edit Role", [
+            { key: "title", label: "Role Title", value: r.title },
+            { key: "company", label: "Company", value: r.company },
+            { key: "period", label: "Period", value: r.period },
+            { key: "current", label: "Current Role? (yes / no)", value: r.current ? "yes" : "no" },
+            { key: "project", label: "Project / Team", value: r.project || "" },
+            { key: "bullets", label: "Details (one per line)", type: "textarea", rows: 6, value: (r.bullets || []).join("\n") }
+          ], function (d) {
+            state.experience[idx] = {
+              title: d.title.trim(),
+              company: d.company.trim(),
+              period: d.period.trim(),
+              current: d.current.trim().toLowerCase() === "yes",
+              project: d.project.trim(),
+              bullets: d.bullets.split("\n").map(function (s) { return s.trim(); }).filter(Boolean)
+            };
+          });
+        };
+        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Delete Role";
+        db.onclick = function () { state.experience.splice(idx, 1); save("Role removed"); render(); };
+        act.appendChild(eb); act.appendChild(db); body.appendChild(act);
+      }
+      det.appendChild(sum); det.appendChild(body); rl.appendChild(det);
+    });
+
+    var ll = $("#lead-list"); ll.innerHTML = "";
+    (state.leadership || []).forEach(function (x, i) {
+      var a = document.createElement("article"); a.className = "cap";
+      a.innerHTML = "<h3></h3><p></p>";
+      a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc;
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var eb = document.createElement("button"); eb.className = "e-btn"; eb.textContent = "Edit";
+        eb.onclick = function () {
+          modal("Edit Ownership Item", [
+            { key: "title", label: "Title", value: x.title },
+            { key: "desc", label: "Description", type: "textarea", value: x.desc }
+          ], function (d) { state.leadership[i] = { title: d.title.trim(), desc: d.desc.trim() }; });
+        };
+        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Delete";
+        db.onclick = function () { state.leadership.splice(i, 1); save("Removed"); render(); };
+        act.appendChild(eb); act.appendChild(db); a.appendChild(act);
+      }
+      ll.appendChild(a);
+    });
+
+    var el = $("#edu-list"); el.innerHTML = "";
+    (state.education || []).forEach(function (x, i) {
+      var a = document.createElement("article"); a.className = "cap";
+      a.innerHTML = "<div class='label'></div><h3></h3><p></p>";
+      a.querySelector(".label").textContent = x.year; a.querySelector("h3").textContent = x.title; a.querySelector("p").textContent = x.desc;
+      if (editMode) {
+        var act = document.createElement("div"); act.className = "card-actions";
+        var eb = document.createElement("button"); eb.className = "e-btn"; eb.textContent = "Edit";
+        eb.onclick = function () {
+          modal("Edit Education", [
+            { key: "year", label: "Year", value: x.year },
+            { key: "title", label: "Degree / Course", value: x.title },
+            { key: "desc", label: "Institution / Details", type: "textarea", value: x.desc }
+          ], function (d) { state.education[i] = { year: d.year.trim(), title: d.title.trim(), desc: d.desc.trim() }; });
+        };
+        var db = document.createElement("button"); db.className = "e-btn del"; db.textContent = "Delete";
+        db.onclick = function () { state.education.splice(i, 1); save("Removed"); render(); };
+        act.appendChild(eb); act.appendChild(db); a.appendChild(act);
+      }
+      el.appendChild(a);
+    });
+
+    var c = state.contact; $("#contact-sub").textContent = c.subtitle;
+    var rows = $("#contact-rows"); rows.innerHTML = "";
+    var emCard = document.createElement("div"); emCard.className = "cap";
+    emCard.innerHTML = "<div class='label'>Email</div><code></code>";
+    emCard.querySelector("code").textContent = c.email; rows.appendChild(emCard);
+
+    if (c.linkedinUrl) {
+      var liCard = document.createElement("div"); liCard.className = "cap";
+      liCard.innerHTML = "<div class='label'>LinkedIn</div><a target='_blank' rel='noopener'></a>";
+      var la = liCard.querySelector("a"); la.href = c.linkedinUrl; la.textContent = c.linkedinText || c.linkedinUrl;
+      rows.appendChild(liCard);
+    }
+    if (c.githubUrl) {
+      var ghCard = document.createElement("div"); ghCard.className = "cap";
+      ghCard.innerHTML = "<div class='label'>GitHub</div><a target='_blank' rel='noopener'></a>";
+      var ga = ghCard.querySelector("a"); ga.href = c.githubUrl; ga.textContent = c.githubText || c.githubUrl;
+      rows.appendChild(ghCard);
+    }
+
+    var sl = $("#side-links"); sl.innerHTML = "";
+    [["LinkedIn", c.linkedinUrl], ["GitHub", c.githubUrl]].forEach(function (pair) {
+      if (!pair[1]) return;
+      var a = document.createElement("a"); a.href = pair[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = pair[0]; sl.appendChild(a);
+    });
+  }
+
+  $("#edit-hero-btn").addEventListener("click", function () {
+    var h = state.hero;
+    modal("Edit Hero", [
+      { key: "initials", label: "Initials", value: h.initials },
+      { key: "position", label: "Header Position & Company", value: h.position },
+      { key: "sideRole", label: "Sidebar Role Label", value: h.sideRole },
+      { key: "firstName", label: "First Name", value: h.firstName },
+      { key: "lastName", label: "Last Name", value: h.lastName },
+      { key: "tagline", label: "Tagline", value: h.tagline },
+      { key: "description", label: "Description", type: "textarea", value: h.description }
+    ], function (d) { Object.assign(state.hero, d); });
+  });
+
+  $("#add-cap-btn").addEventListener("click", function () {
+    modal("Add Capability", [
+      { key: "title", label: "Title" },
+      { key: "desc", label: "Description", type: "textarea" },
+      { key: "skills", label: "Skills (comma separated)" },
+      { key: "lenses", label: "Categories (devops, infra, sre, lead)", value: "devops, infra" }
+    ], function (d) {
+      if (!d.title.trim()) return;
+      state.capabilities.push({
+        title: d.title.trim(),
+        desc: d.desc.trim(),
+        skills: d.skills.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+        lenses: d.lenses.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean)
+      });
+    });
+  });
+
+  $("#add-exp-btn").addEventListener("click", function () {
+    modal("Add Role", [
+      { key: "title", label: "Role Title" },
+      { key: "company", label: "Company" },
+      { key: "period", label: "Period" },
+      { key: "project", label: "Project / Team" },
+      { key: "bullets", label: "Points (one per line)", type: "textarea" }
+    ], function (d) {
+      if (!d.title.trim()) return;
+      state.experience.unshift({ title: d.title.trim(), company: d.company.trim(), period: d.period.trim(), project: d.project.trim(), current: false, bullets: d.bullets.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) });
+    });
+  });
+
+  $("#add-lead-btn").addEventListener("click", function () {
+    modal("Add Ownership Item", [
+      { key: "title", label: "Title" },
+      { key: "desc", label: "Description", type: "textarea" }
+    ], function (d) {
+      if (d.title.trim()) state.leadership.push({ title: d.title.trim(), desc: d.desc.trim() });
+    });
+  });
+
+  $("#add-edu-btn").addEventListener("click", function () {
+    modal("Add Education", [
+      { key: "year", label: "Year" },
+      { key: "title", label: "Degree / Course" },
+      { key: "desc", label: "Institution / Details", type: "textarea" }
+    ], function (d) {
+      if (d.title.trim()) state.education.unshift({ year: d.year.trim(), title: d.title.trim(), desc: d.desc.trim() });
+    });
+  });
+
+  $("#edit-contact-btn").addEventListener("click", function () {
+    var c = state.contact;
+    modal("Edit Contact", [
+      { key: "subtitle", label: "Subtitle", value: c.subtitle },
+      { key: "email", label: "Email", value: c.email },
+      { key: "linkedinText", label: "LinkedIn Display Text", value: c.linkedinText },
+      { key: "linkedinUrl", label: "LinkedIn URL", value: c.linkedinUrl },
+      { key: "githubText", label: "GitHub Display Text", value: c.githubText },
+      { key: "githubUrl", label: "GitHub URL", value: c.githubUrl }
+    ], function (d) { Object.assign(state.contact, d); });
+  });
+
+  $("#btn-upload-photo").addEventListener("click", function () { $("#photo-file-input").click(); });
+  $("#photo-file-input").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) { state.hero.photo = ev.target.result; save("Photo updated"); render(); };
+    r.readAsDataURL(f);
+  });
+
+  $$("[data-lens]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("[data-lens]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      lens = b.getAttribute("data-lens"); render();
+    });
+  });
+
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("#f-name").value.trim(), m = $("#f-msg").value.trim();
+    window.location.href = "mailto:" + state.contact.email + "?subject=" + encodeURIComponent("Portfolio enquiry") + "&body=" + encodeURIComponent((m || "Hello") + (n ? "\n\n" + n : ""));
+  });
+
+  var toc = $("#toc");
+  [["home", "Home"], ["capabilities", "Capabilities"], ["experience", "Experience"], ["leadership", "Leadership"], ["education", "Education"], ["contact", "Contact"]].forEach(function (s) {
+    var a = document.createElement("a"); a.href = "#" + s[0]; a.textContent = s[1]; toc.appendChild(a);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
